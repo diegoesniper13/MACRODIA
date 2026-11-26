@@ -1,0 +1,663 @@
+nombre,gramos,calorias,carbohidratos,proteinas,grasas
+arroz blanco crudo,100,360,79,6.6,0.6
+arroz blanco cocido,100,130,28,2.7,0.3
+arroz integral crudo,100,362,76,7.5,2.7
+arroz integral cocido,100,123,25.6,2.7,1
+arroz basmati crudo,100,350,78,8,0.6
+pasta cruda,100,371,75,13,1.5
+pasta cocida,100,158,31,5.8,0.9
+pasta integral cruda,100,348,72,14,2.5
+fideos de arroz crudos,100,364,80,6,0.6
+cuscús crudo,100,376,77,12.8,0.6
+quinoa cruda,100,368,64,14,6
+quinoa cocida,100,120,21.3,4.4,1.9
+copos de avena,100,389,66,16.9,6.9
+harina de trigo,100,364,76,10,1
+harina integral de trigo,100,340,72,13,2.5
+harina de maíz,100,365,76,9.3,3.9
+maicena,100,381,91,0.3,0.1
+bulgur crudo,100,342,76,12,1.3
+cebada perlada cruda,100,352,78,10,1.2
+pan blanco,100,265,49,9,3.2
+pan integral,100,247,41,13,3.4
+barra de pan,100,275,56,9.5,1.3
+pan de molde,100,265,49,8,3.5
+pan de molde integral,100,252,43,12.5,3.5
+pan tostado (biscote),100,410,72,12,7
+pan rallado,100,395,72,13,5.3
+picos de pan,100,410,70,11,8
+tortilla de trigo,100,310,51,8,8
+tortilla de maíz,100,218,45,5.7,2.9
+tortitas de arroz,100,387,81,8,2.8
+copos de maíz (cereales),100,357,84,7.5,0.4
+muesli,100,363,66,10,6
+galletas maría,100,436,73,7,13
+palomitas de maíz,100,387,78,13,4.5
+lentejas crudas,100,352,63,24.6,1.1
+lentejas cocidas,100,116,20,9,0.4
+garbanzos crudos,100,378,63,20.5,6
+garbanzos cocidos,100,164,27.4,8.9,2.6
+alubias blancas crudas,100,333,60,23.4,0.9
+alubias rojas crudas,100,333,60,24,0.8
+alubias cocidas,100,139,25,9.7,0.4
+guisantes,100,81,14.5,5.4,0.4
+habas,100,88,17.6,7.9,0.7
+soja seca,100,446,30,36.5,20
+edamame,100,121,9,12,5
+tofu,100,76,1.9,8,4.8
+tempeh,100,192,7.6,20.3,10.8
+soja texturizada,100,330,33,52,1
+hummus,100,166,14.3,7.9,9.6
+pechuga de pollo,100,120,0,22.5,2.6
+muslo de pollo sin piel,100,121,0,19.7,4.1
+alitas de pollo,100,191,0,17.5,12.8
+pollo entero con piel,100,215,0,18.6,15
+pechuga de pavo,100,114,0,23.7,1.5
+fiambre de pavo,100,104,2,18,2.5
+ternera magra,100,131,0,21,5
+solomillo de ternera,100,140,0,21,6
+carne picada de ternera (5% grasa),100,137,0,21.4,5
+carne picada de ternera (20% grasa),100,254,0,17.2,20
+carne picada mixta,100,240,0,17,19
+hamburguesa de ternera,100,230,1,17,18
+lomo de cerdo,100,143,0,21,6.5
+solomillo de cerdo,100,120,0,21,3.5
+chuleta de cerdo,100,190,0,19,12
+costillas de cerdo,100,277,0,16,23
+panceta,100,518,0,9.3,53
+bacon,100,417,1.3,12.6,40
+cordero,100,282,0,16.6,23.4
+conejo,100,136,0,20,5.6
+pato con piel,100,404,0,11.5,39
+hígado de ternera,100,135,3.9,20.4,3.6
+jamón serrano,100,241,0.5,30,13
+jamón ibérico,100,375,0,43,22
+jamón cocido,100,110,1.5,19,3.5
+chorizo,100,455,1.9,24,38
+salchichón,100,420,1.5,26,35
+fuet,100,450,1.5,27,37
+lomo embuchado,100,250,1,40,9
+salchichas frankfurt,100,290,2.5,11,26
+salchichas de pollo,100,210,3,14,16
+morcilla,100,379,1.3,14.6,34.5
+mortadela,100,311,3,15,25
+merluza,100,86,0,17.5,1.8
+bacalao fresco,100,82,0,17.8,0.7
+bacalao desalado,100,93,0,21,1
+salmón,100,208,0,20,13.4
+salmón ahumado,100,117,0,18.3,4.3
+atún fresco,100,144,0,23,4.9
+atún en lata al natural,100,116,0,25.5,0.8
+atún en lata en aceite,100,198,0,29,8.2
+sardinas,100,130,0,19,6
+sardinas en lata en aceite,100,208,0,24.6,11.5
+caballa,100,205,0,18.6,13.9
+boquerones,100,131,0,20.4,4.8
+anchoas en aceite,100,210,0,28.9,9.7
+dorada,100,100,0,19.5,2.4
+lubina,100,97,0,18.4,2
+rape,100,76,0,14.5,1.5
+lenguado,100,70,0,12.4,1.9
+trucha,100,141,0,20.8,6.2
+pez espada,100,121,0,19.8,4
+gambas,100,85,0,20.1,0.5
+langostinos,100,90,0,20,1
+calamar,100,92,3.1,15.6,1.4
+sepia,100,79,0.8,16.2,0.7
+pulpo,100,82,2.2,14.9,1
+mejillones,100,86,3.7,11.9,2.2
+almejas,100,86,3.6,14.7,1
+surimi,100,99,15,7.6,0.9
+huevo,100,143,0.7,12.6,9.5
+clara de huevo,100,52,0.7,10.9,0.2
+yema de huevo,100,322,3.6,15.9,26.5
+leche entera,100,64,4.7,3.2,3.6
+leche semidesnatada,100,46,4.8,3.2,1.6
+leche desnatada,100,35,4.9,3.4,0.2
+leche sin lactosa semidesnatada,100,46,4.8,3.2,1.6
+leche condensada,100,321,54.4,7.9,8.7
+bebida de avena,100,45,7,0.5,1.5
+bebida de soja,100,40,2.5,3.3,1.8
+bebida de almendras,100,24,3,0.5,1.1
+yogur natural,100,61,4.7,3.5,3.3
+yogur desnatado,100,40,5.5,4.2,0.1
+yogur griego,100,121,4,6,9
+yogur griego 0%,100,59,3.6,10.3,0.4
+kéfir,100,64,4.5,3.3,3.5
+cuajada,100,92,4.5,5,6
+queso fresco,100,177,3,12,13
+queso fresco batido 0%,100,46,4,8,0.2
+queso cottage,100,98,3.4,11.1,4.3
+queso de untar,100,342,4.1,5.9,34
+queso de untar light,100,201,8,7.9,15.3
+queso mozzarella fresca,100,250,1.5,18,19
+queso mozzarella rallado,100,300,2.2,22,22.4
+queso semicurado,100,367,0.5,26,29
+queso curado,100,410,0.5,32,31
+queso en lonchas,100,330,1.5,23,26
+queso cheddar,100,403,1.3,24.9,33.1
+queso parmesano,100,392,3.2,35.8,25.8
+queso emmental,100,380,0,28.5,29.7
+queso de cabra,100,364,0.1,21.6,29.8
+queso feta,100,264,4.1,14.2,21.3
+queso brie,100,334,0.5,20.8,27.7
+queso azul,100,353,2.3,21.4,28.7
+nata para cocinar,100,195,3.5,2.5,19
+nata para montar,100,335,3,2,35
+mantequilla,100,717,0.1,0.9,81
+margarina,100,717,0.7,0.2,80
+helado de vainilla,100,207,23.6,3.5,11
+tomate,100,18,3.9,0.9,0.2
+tomate cherry,100,18,3.9,0.9,0.2
+tomate triturado,100,32,7,1.6,0.3
+tomate frito,100,78,10,1.5,3.5
+concentrado de tomate,100,82,18.9,4.3,0.5
+lechuga,100,15,2.9,1.4,0.2
+lechuga iceberg,100,14,3,0.9,0.1
+rúcula,100,25,3.7,2.6,0.7
+canónigos,100,21,3.6,2,0.4
+espinacas,100,23,3.6,2.9,0.4
+acelgas,100,19,3.7,1.8,0.2
+kale,100,49,8.8,4.3,0.9
+col,100,25,5.8,1.3,0.1
+lombarda,100,31,7.4,1.4,0.2
+coliflor,100,25,5,1.9,0.3
+brócoli,100,34,6.6,2.8,0.4
+coles de bruselas,100,43,9,3.4,0.3
+cebolla,100,40,9.3,1.1,0.1
+cebolleta,100,32,7.3,1.8,0.2
+puerro,100,61,14.2,1.5,0.3
+ajo,100,149,33,6.4,0.5
+pimiento rojo,100,31,6,1,0.3
+pimiento verde,100,20,4.6,0.9,0.2
+pimiento amarillo,100,27,6.3,1,0.2
+pimientos de padrón,100,24,4,1.5,0.3
+pimientos del piquillo en conserva,100,30,5.5,1,0.3
+pepino,100,15,3.6,0.7,0.1
+calabacín,100,17,3.1,1.2,0.3
+berenjena,100,25,5.9,1,0.2
+zanahoria,100,41,9.6,0.9,0.2
+remolacha,100,43,9.6,1.6,0.2
+calabaza,100,26,6.5,1,0.1
+patata,100,77,17,2,0.1
+boniato,100,86,20,1.6,0.1
+patatas fritas caseras,100,312,41,3.4,15
+judías verdes,100,31,7,1.8,0.2
+alcachofa,100,47,10.5,3.3,0.2
+espárragos verdes,100,20,3.9,2.2,0.1
+espárragos blancos en conserva,100,19,2.5,1.8,0.3
+champiñones,100,22,3.3,3.1,0.3
+setas,100,33,6,3.3,0.4
+apio,100,16,3,0.7,0.2
+rábanos,100,16,3.4,0.7,0.1
+nabo,100,28,6.4,0.9,0.1
+endibia,100,17,3.4,1.3,0.2
+jengibre,100,80,18,1.8,0.8
+maíz dulce en lata,100,86,17,2.6,1
+aceitunas verdes,100,145,3.8,1,15.3
+aceitunas negras,100,115,6.3,0.8,10.7
+pepinillos en vinagre,100,11,2.3,0.3,0.2
+aguacate,100,160,8.5,2,14.7
+gazpacho,100,46,4,0.8,3
+manzana,100,52,13.8,0.3,0.2
+pera,100,57,15.2,0.4,0.1
+plátano,100,89,22.8,1.1,0.3
+naranja,100,47,11.8,0.9,0.1
+mandarina,100,53,13.3,0.8,0.3
+limón,100,29,9.3,1.1,0.3
+pomelo,100,42,10.7,0.8,0.1
+fresas,100,32,7.7,0.7,0.3
+uvas,100,69,18.1,0.7,0.2
+sandía,100,30,7.6,0.6,0.2
+melón,100,34,8.2,0.8,0.2
+melocotón,100,39,9.5,0.9,0.3
+nectarina,100,44,10.6,1.1,0.3
+albaricoque,100,48,11.1,1.4,0.4
+ciruela,100,46,11.4,0.7,0.3
+cerezas,100,63,16,1.1,0.2
+kiwi,100,61,14.7,1.1,0.5
+piña,100,50,13.1,0.5,0.1
+mango,100,60,15,0.8,0.4
+papaya,100,43,10.8,0.5,0.3
+higos,100,74,19.2,0.8,0.3
+granada,100,83,18.7,1.7,1.2
+arándanos,100,57,14.5,0.7,0.3
+frambuesas,100,52,11.9,1.2,0.7
+moras,100,43,9.6,1.4,0.5
+caqui,100,70,18.6,0.6,0.2
+chirimoya,100,75,17.7,1.6,0.7
+coco,100,354,15.2,3.3,33.5
+dátiles,100,282,75,2.5,0.4
+pasas,100,299,79.2,3.1,0.5
+ciruelas pasas,100,240,63.9,2.2,0.4
+orejones,100,241,62.6,3.4,0.5
+melocotón en almíbar,100,74,20,0.5,0.1
+zumo de naranja,100,45,10.4,0.7,0.2
+zumo de manzana,100,46,11.3,0.1,0.1
+almendras,100,579,21.6,21.2,49.9
+nueces,100,654,13.7,15.2,65.2
+avellanas,100,628,16.7,15,60.8
+anacardos,100,553,30.2,18.2,43.9
+pistachos,100,560,27.2,20.2,45.3
+cacahuetes,100,567,16.1,25.8,49.2
+crema de cacahuete,100,588,20,25,50
+crema de almendras,100,614,18.8,21,55.5
+piñones,100,673,13.1,13.7,68.4
+nueces de macadamia,100,718,13.8,7.9,75.8
+castañas,100,213,45.5,2.4,2.3
+pipas de girasol,100,584,20,20.8,51.5
+pipas de calabaza,100,559,10.7,30.2,49
+semillas de chía,100,486,42.1,16.5,30.7
+semillas de lino,100,534,28.9,18.3,42.2
+sésamo,100,573,23.5,17.7,49.7
+tahini,100,595,21.2,17,53.8
+aceite de oliva,100,884,0,0,100
+aceite de girasol,100,884,0,0,100
+aceite de coco,100,892,0,0,99
+manteca de cerdo,100,902,0,0,100
+mayonesa,100,680,0.6,1,75
+mayonesa light,100,236,9,0.4,22
+alioli,100,701,1,1,77
+ketchup,100,101,25.8,1,0.1
+mostaza,100,60,5.3,3.7,3.3
+salsa barbacoa,100,172,40.8,0.8,0.6
+salsa de soja,100,53,4.9,8.1,0.6
+pesto,100,450,6,5,45
+vinagre,100,18,0,0,0
+sal,100,0,0,0,0
+pimienta negra,100,251,64,10.4,3.3
+pimentón dulce,100,282,54,14.1,12.9
+comino,100,375,44.2,17.8,22.3
+orégano,100,265,68.9,9,4.3
+canela,100,247,80.6,4,1.2
+curry en polvo,100,325,55.8,14.3,14
+cúrcuma,100,312,67.1,9.7,3.3
+nuez moscada,100,525,49.3,5.8,36.3
+ajo en polvo,100,331,72.7,16.6,0.7
+cebolla en polvo,100,341,79,10.4,1
+perejil fresco,100,36,6.3,3,0.8
+albahaca fresca,100,23,2.7,3.2,0.6
+cilantro fresco,100,23,3.7,2.1,0.5
+romero fresco,100,131,20.7,3.3,5.9
+tomillo seco,100,276,63.9,9.1,7.4
+laurel,100,313,75,7.6,8.4
+caldo de pollo,100,7,0.5,1,0.2
+pastilla de caldo,100,253,15,10,17
+azúcar,100,387,100,0,0
+azúcar moreno,100,380,98,0.1,0
+miel,100,304,82.4,0.3,0
+sirope de agave,100,310,76,0.1,0.5
+mermelada,100,278,68.9,0.4,0.1
+chocolate negro 70%,100,598,45.9,7.8,42.6
+chocolate con leche,100,535,59.4,7.7,29.7
+cacao puro en polvo,100,228,57.9,19.6,13.7
+cacao soluble,100,371,80,6,3
+crema de cacao con avellanas,100,539,57.5,6.3,30.9
+galletas de chocolate,100,486,66,6,22
+croissant,100,406,45.8,8.2,21
+magdalenas,100,431,50,6,23
+donut,100,421,49.7,5,22.9
+bizcocho,100,377,50,6,17
+gominolas,100,347,80,6.9,0
+patatas fritas de bolsa,100,536,52.9,7,34.6
+nachos,100,489,63,7,23
+pizza margarita,100,266,33,11.4,9.7
+croquetas de jamón,100,227,25,7,11
+tortilla de patatas,100,188,12.5,6.5,12.5
+proteína whey en polvo,100,398,8,78,6
+agua,100,0,0,0,0
+café solo,100,1,0,0.1,0
+té,100,1,0.3,0,0
+refresco de cola,100,42,10.6,0,0
+refresco de cola zero,100,0,0,0,0
+bebida isotónica,100,26,6.4,0,0
+cerveza,100,43,3.6,0.5,0
+cerveza sin alcohol,100,22,4.8,0.4,0
+vino tinto,100,85,2.6,0.1,0
+arroz salvaje crudo,100,357,75,14.7,1.1
+arroz bomba crudo,100,350,78,7,0.6
+espelta cruda,100,338,70,14.6,2.4
+mijo crudo,100,378,73,11,4.2
+trigo sarraceno crudo,100,343,71.5,13.3,3.4
+amaranto crudo,100,371,65,13.6,7
+sémola de trigo,100,360,72.8,12.7,1.1
+polenta cruda,100,360,79,8,1.5
+tapioca,100,358,88.7,0.2,0
+harina de centeno,100,333,69,10.9,1.5
+harina de avena,100,404,66,15,9
+harina de arroz,100,366,80,6,1.4
+harina de garbanzo,100,387,58,22,6.7
+harina de almendra,100,571,21,21,50
+salvado de avena,100,246,66,17.3,7
+salvado de trigo,100,216,64.5,15.6,4.3
+germen de trigo,100,360,51.8,23,9.7
+pan de centeno,100,259,48,8.5,3.3
+pan de hamburguesa,100,277,50,9.5,4.3
+pan de perrito,100,280,50,9,4.5
+pan de pita,100,275,55.7,9.1,1.2
+pan naan,100,291,50.4,9.6,5.7
+pan sin gluten,100,246,45,3,6
+pan de semillas,100,274,35,11,10
+pan brioche,100,349,50,8,13
+colines,100,410,68,12,10
+tostas de centeno (crackers),100,334,80,9,1.3
+crackers saladas,100,438,70,8,14
+tortitas de maíz,100,379,80,8,3
+granola,100,476,64,10,20
+cereales de chocolate,100,384,80,7,4
+gnocchi,100,135,30,3.3,0.2
+pasta fresca rellena,100,247,35,10,7.5
+fideos de huevo crudos,100,384,71.3,14.2,4.4
+noodles instantáneos,100,429,60,9,17
+masa de pizza,100,247,48,7,3
+masa de hojaldre,100,558,45.7,7.4,38.5
+masa quebrada,100,448,52,6,24
+obleas de empanadilla,100,287,58,7,3
+lentejas rojas crudas,100,361,63,24,1.5
+lentejas de bote,100,88,14,7,0.5
+garbanzos de bote,100,139,22.5,7,2.6
+alubias de bote,100,90,15,6.5,0.5
+alubias pintas crudas,100,347,62.6,21.4,1.2
+azukis crudas,100,329,62.9,19.9,0.5
+guisantes secos,100,351,60.4,24.6,1.2
+falafel,100,333,31.8,13.3,17.8
+miso,100,207,25.4,12.8,6
+natto,100,211,12.7,19.4,11
+garbanzos tostados,100,354,55,20,6
+contramuslo de pollo,100,180,0,18,12
+pollo picado,100,143,0,17.4,8.1
+pechuga de pollo a la plancha,100,165,0,31,3.6
+pollo asado con piel,100,212,0,25,12.5
+fiambre de pechuga de pollo,100,96,1.5,19,1.5
+muslo de pavo,100,141,0,19.5,7
+pavo picado,100,148,0,19,8
+codorniz,100,192,0,19.6,12
+entrecot de ternera,100,220,0,19,16
+chuletón,100,252,0,18,20
+falda de ternera,100,202,0,19,14
+lengua de ternera,100,224,3.7,14.9,16.1
+riñones de ternera,100,99,0.3,17.4,3.1
+callos,100,85,0,12.1,3.7
+carne de caballo,100,133,0,21.4,4.6
+carne de cerdo picada,100,263,0,16.9,21.2
+carrillada de cerdo,100,180,0,18,12
+secreto ibérico,100,330,0,15,30
+presa ibérica,100,252,0,18,20
+pluma ibérica,100,261,0,18,21
+cinta de lomo adobada,100,151,1,21,7
+lacón,100,171,0,18,11
+codillo de cerdo,100,215,0,20,15
+magret de pato,100,197,0,20,13
+cabrito,100,109,0,20.6,2.3
+ciervo,100,114,0,23,2.4
+jabalí,100,116,0,21.5,3.3
+albóndigas de ternera,100,201,6,15,13
+hamburguesa de pollo,100,178,4,17,10.5
+nuggets de pollo,100,296,15,15,20
+san jacobo,100,246,15,15,14
+butifarra,100,298,1,15,26
+salchichas frescas de cerdo,100,298,1,15,26
+sobrasada,100,450,1.5,12,44
+chistorra,100,397,1,15,37
+longaniza,100,351,1,17,31
+cecina,100,253,0.5,38,11
+paté,100,317,2,12,29
+foie gras,100,462,4.7,11.4,43.8
+cortezas de cerdo,100,544,0,61.3,31.3
+carne de kebab,100,219,3,18,15
+salmonete,100,113,0,18.7,4.2
+besugo,100,108,0,18,4
+rodaballo,100,94,0,16,3.3
+mero,100,92,0,19.4,1
+bonito,100,138,0,21,6
+bonito en aceite,100,198,0,26,10.5
+jurel,100,125,0,19,5.5
+arenque,100,158,0,18,9
+anguila,100,184,0,18.4,11.7
+tilapia,100,96,0,20.1,1.7
+panga,100,87,0,15,3
+caballa en lata,100,201,0,20,13.5
+mejillones en escabeche,100,180,3,15,12
+berberechos al natural,100,69,2,13,1
+navajas,100,73,2,14,1
+vieiras,100,69,3.2,12.1,0.5
+ostras,100,66,4,7,2.5
+cigalas,100,90,0.5,19,1.3
+bogavante,100,77,0,16.5,0.8
+cangrejo,100,82,0,18,1.1
+pota,100,73,1,15,1
+chipirones,100,92,3.1,15.6,1.4
+gulas,100,116,10,10,4
+palitos de merluza empanados,100,218,20,12,10
+calamares a la romana,100,244,22,12,12
+huevo de codorniz,100,158,0.4,13,11.1
+huevo cocido,100,155,1.1,12.6,10.6
+huevo frito,100,196,0.8,13.6,14.8
+tortilla francesa,100,154,0.6,10.6,11.7
+leche de cabra,100,69,4.5,3.6,4.1
+leche evaporada,100,134,10,6.8,7.6
+leche en polvo desnatada,100,362,52,36,0.8
+bebida de arroz,100,47,9.2,0.3,1
+leche de coco,100,230,5.5,2.3,23.8
+batido de chocolate,100,74,11,3,2
+yogur de sabores,100,90,14,3,2.5
+yogur de soja,100,46,2.5,4,2.2
+skyr,100,63,4,11,0.2
+petit suisse,100,141,13,6.5,7
+natillas,100,118,18,3.5,3.5
+flan,100,111,18,3,3
+arroz con leche,100,126,20,3.5,3.5
+mascarpone,100,429,4.8,4.6,44
+ricotta,100,174,3,11.3,13
+burrata,100,248,2,15,20
+queso gouda,100,356,2.2,25,27.4
+queso edam,100,357,1.4,25,27.8
+queso gruyere,100,413,0.4,29.8,32.3
+queso roquefort,100,369,2,21.5,30.6
+queso camembert,100,300,0.5,19.8,24.3
+queso halloumi,100,318,2.2,21,25
+queso rallado,100,386,1,28,30
+quesitos en porciones,100,244,6,10,20
+crema agria,100,198,4.6,2.4,19.4
+ghee,100,900,0,0,99.5
+helado de chocolate,100,216,28.2,3.8,11
+polo de hielo,100,78,19.2,0,0.2
+tomate seco,100,258,55.8,14.1,3
+berros,100,11,1.3,2.3,0.1
+escarola,100,17,3.4,1.3,0.2
+cardo,100,17,4.9,0.7,0.1
+borraja,100,21,3,1.8,0.7
+grelos,100,32,7.1,1.5,0.3
+pak choi,100,13,2.2,1.5,0.2
+brotes de soja,100,30,5.9,3,0.2
+mazorca de maíz,100,86,19,3.3,1.4
+okra,100,33,7.5,1.9,0.2
+chirivía,100,75,18,1.2,0.3
+hinojo,100,31,7.3,1.2,0.2
+chalota,100,72,16.8,2.5,0.1
+cebolla morada,100,40,9.3,1.1,0.1
+setas shiitake,100,34,6.8,2.2,0.5
+setas portobello,100,22,3.9,2.1,0.4
+palmitos,100,28,4.6,2.5,0.6
+chucrut,100,19,4.3,0.9,0.1
+pimiento jalapeño,100,29,6.5,0.9,0.4
+guindilla,100,40,8.8,1.9,0.4
+alcaparras,100,23,4.9,2.4,0.9
+aceitunas rellenas de anchoa,100,153,3,1.5,15
+menestra de verduras,100,42,7,2.5,0.4
+patatas cocidas,100,87,20,1.9,0.1
+patatas al horno,100,93,21,2.5,0.1
+puré de patatas,100,86,15,2,2
+boniato asado,100,90,20.7,2,0.2
+yuca,100,160,38,1.4,0.3
+lima,100,30,10.5,0.7,0.2
+fruta de la pasión,100,97,23.4,2.2,0.7
+lichi,100,66,16.5,0.8,0.4
+guayaba,100,68,14.3,2.6,1
+pitaya,100,60,13,1.2,0.4
+membrillo,100,57,15.3,0.4,0.1
+dulce de membrillo,100,250,62,0.4,0.1
+nísperos,100,47,12.1,0.4,0.2
+grosellas,100,56,13.8,1.4,0.2
+carambola,100,31,6.7,1,0.3
+paraguayo,100,43,9.5,0.9,0.2
+plátano macho,100,122,31.9,1.3,0.4
+frutas del bosque,100,47,10,1,0.4
+compota de manzana,100,70,17.5,0.2,0.1
+higos secos,100,249,63.9,3.3,0.9
+arándanos rojos secos,100,308,82.4,0.2,1.1
+coco rallado,100,660,23.7,6.9,64.5
+zumo de piña,100,53,12.9,0.4,0.1
+zumo de uva,100,60,14.8,0.4,0.1
+zumo de tomate,100,17,3.5,0.9,0.3
+almendras tostadas,100,598,21.2,20.9,52.5
+nueces de Brasil,100,659,11.7,14.3,67.1
+nueces pecanas,100,691,13.9,9.2,72
+cacahuetes tostados con sal,100,585,21.5,23.7,49.7
+mezcla de frutos secos,100,610,20,18,52
+kikos,100,456,70,8,16
+semillas de cáñamo,100,553,8.7,31.6,48.8
+semillas de amapola,100,525,28.1,18,41.6
+gusanitos,100,516,60,6,28
+barrita de cereales,100,394,70,6,10
+barrita de proteínas,100,368,35,30,12
+regaliz,100,375,93.6,0,0
+chocolate blanco,100,539,59.2,5.9,32.1
+bombones,100,514,55,6,30
+turrón duro,100,472,45,10,28
+turrón blando,100,532,40,12,36
+mazapán,100,452,60,8,20
+polvorones,100,532,55,6,32
+churros,100,351,40,5,19
+palmeras de hojaldre,100,519,55,5,31
+ensaimada,100,408,50,7,20
+galletas digestive,100,481,66,7,21
+galletas integrales,100,445,65,8,17
+tarta de queso,100,321,25.5,5.5,22.5
+tarta de manzana,100,265,37,2.4,12.5
+brownie,100,467,50,6,27
+tortitas americanas,100,227,28.3,6.4,9.7
+gofre,100,291,32.9,7.9,14.1
+crepe,100,218,25,6,10.5
+chocolate a la taza,100,93,13,3.5,3
+sirope de arce,100,260,67,0,0.1
+azúcar glas,100,389,99.8,0,0
+panela,100,380,95,0.4,0.1
+edulcorante líquido,100,0,0,0,0
+salsa césar,100,456,4,2,48
+salsa rosa,100,400,9,1,40
+salsa brava,100,153,8,1,13
+salsa de yogur,100,199,5,2,19
+salsa bechamel,100,133,9,4,9
+salsa carbonara,100,180,4,5,16
+salsa boloñesa,100,89,7,5,4.5
+guacamole,100,155,8.5,2,14
+salsa teriyaki,100,89,15.6,5.9,0
+salsa de ostras,100,51,10.9,1.4,0.3
+salsa sriracha,100,93,19.2,1.9,0.9
+vinagre balsámico,100,88,17,0.5,0
+crema de balsámico,100,250,55,0.5,0
+caldo de verduras,100,5,1,0.2,0.1
+caldo de carne,100,9,0.5,1.2,0.3
+caldo de pescado,100,8,0.5,1.2,0.3
+levadura nutricional,100,370,36,50,4
+levadura fresca de panadería,100,105,18.1,8.4,1.9
+gelatina neutra en polvo,100,335,0,85.6,0.1
+gelatina de postre,100,62,14.2,1.2,0
+pimentón picante,100,282,54,14.1,12.9
+jengibre en polvo,100,335,71.6,9,4.2
+clavo,100,274,65.5,6,13
+eneldo fresco,100,43,7,3.5,1.1
+menta fresca,100,70,14.9,3.8,0.9
+cebollino,100,30,4.4,3.3,0.7
+aceite de oliva virgen extra,100,884,0,0,100
+aceite de sésamo,100,884,0,0,100
+aceite de colza,100,884,0,0,100
+café con leche,100,37,4,2.5,1.2
+café soluble,100,353,75.4,12.2,0.5
+bebida energética,100,45,11,0,0
+refresco de naranja,100,38,9.5,0,0
+refresco de limón,100,40,10,0,0
+tónica,100,34,8.8,0,0
+horchata,100,68,12,0.5,2
+limonada,100,40,10.4,0,0
+kombucha,100,15,3.5,0,0
+vino blanco,100,82,2.6,0.1,0
+cava,100,76,1.5,0.2,0
+sidra,100,49,4.5,0,0
+tinto de verano,100,45,5,0,0
+whisky,100,250,0,0,0
+ron,100,231,0,0,0
+vodka,100,231,0,0,0
+ginebra,100,263,0,0,0
+paella,100,157,20,8,5
+lentejas estofadas,100,130,13,7,5.5
+cocido madrileño,100,143,10,10,7
+fabada,100,169,12,10,9
+ensaladilla rusa,100,169,10,3,13
+pisto,100,70,7,1.5,4
+salmorejo,100,102,9,2,6.5
+empanada gallega,100,277,30,10,13
+empanadilla de atún,100,292,28,9,16
+lasaña de carne,100,160,14,9,7.5
+canelones,100,169,14,8,9
+macarrones con tomate,100,152,23,5,4.5
+espaguetis a la carbonara,100,230,25,9,10.5
+fideuá,100,170,20,8,6.5
+arroz tres delicias,100,170,25,5,5.5
+sopa de fideos,100,41,6,2,1
+crema de verduras,100,51,6,1.5,2.3
+patatas bravas,100,182,20,2,10.5
+gambas al ajillo,100,180,1,18,11.5
+croquetas de pollo,100,219,24,7,10.5
+pechuga empanada,100,249,13,20,13
+pollo frito,100,258,9,24,14
+pollo al curry,100,152,6,14,8
+pizza de jamón y queso,100,249,30,12,9
+hamburguesa completa con pan,100,251,25,13,11
+sándwich mixto,100,276,28,14,12
+bocadillo de jamón,100,265,40,15,5
+kebab completo,100,218,20,12,10
+burrito,100,200,23,9,8
+wrap de pollo,100,199,22,12,7
+sushi maki,100,146,28,4,2
+nigiri de salmón,100,168,26,7,4
+ensalada césar,100,155,7,7,11
+quiche,100,279,18,9,19
+proteína de caseína en polvo,100,358,5,80,2
+proteína de guisante en polvo,100,390,4,80,6
+ganador de peso (gainer),100,378,70,20,2
+gel energético,100,272,68,0,0
+creatina,100,0,0,0,0
+burrito de carne picada (el tuyo),100,300,20,16,17
+burrito de pollo (pequeño),100,213,17,23.3,5.1
+burrito de carne,100,218,20,11,10.5
+quiche de pollo,100,252,15,12,16
+tostadas con philadelphia y pavo,100,228,22,10.8,10.8
+tostadas con pavo y queso fresco,100,187,19.1,12.3,6.6
+pollo coreano,100,249,18,15,13
+macarrones con salsa de queso,100,180,20,7,8
+patata rellena de carne con mozzarella,100,150,13.7,7.8,7.1
+arroz con tomate y huevo frito,100,139,15.9,6.1,5.7
+hamburguesa sin pan con patatas fritas,100,273,21,10.2,16.5
+pan con tomate y aceite,100,200,30,5.5,6.5
+tostada con aguacate y huevo,100,201,17,7.5,11.5
+huevos revueltos,100,145,1.6,10,11
+tortitas de avena,100,168,24,8,4.5
+yogur con avena y fruta,100,95,14,4,2.5
+pasta con atún y tomate,100,160,22,9,4
+arroz con pollo,100,148,18,10,4
+pollo con patatas al horno,100,142,10,12,6
+pollo teriyaki con arroz,100,148,20,9,3.5
+arroz frito con pollo,100,174,22,8,6
+quesadilla de pollo,100,260,22,16,12
+tacos de carne,100,220,17,12,11.5
+fajitas de pollo,100,170,15,13,6.5
+nachos con queso,100,326,32,9,18
+ramen,100,92,10,5,3.5
+bocadillo de tortilla de patatas,100,240,33,8,8.5
+ensalada de pasta,100,150,18,5,6.5
+ensalada de pollo,100,109,4,12,5
+perrito caliente,100,249,24,9,13
+pizza barbacoa,100,250,30,11,9.5
+burrito de quiche de pollo,100,268,25.8,10.8,13.6

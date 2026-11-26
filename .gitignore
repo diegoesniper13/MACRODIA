@@ -1,0 +1,12 @@
+# Carpetas que Python crea solo al importar archivos .py
+__pycache__/
+
+# Bases de datos: se regeneran con schema.sql y ingredientes.csv
+# y tendrán tus comidas, que son datos personales
+*.db
+
+# Entorno virtual (se crea al instalar Flask)
+venv/
+
+# Secretos (SECRET_KEY, etc.) para cuando hagas el login
+.env
