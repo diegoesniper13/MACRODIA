@@ -66,9 +66,6 @@ def crear_usuario(email, usuario, contrasena):
     """Crea un usuario nuevo con la contraseña cifrada.
     Devuelve True si se crea y False si la contraseña es corta
     o si el email o el nombre de usuario ya existen."""
-    # Comprueba la contraseña antes de conectar, para no dejar la conexión abierta
-    if len(contrasena) < 8:
-        return False
 
     # Convierte la contraseña en un hash (lo único que se guarda)
     contrasena_hash = generate_password_hash(contrasena)
