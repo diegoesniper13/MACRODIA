@@ -1,21 +1,23 @@
+"""Funciones que hablan con la base de datos (macrodia.db)."""
 import sqlite3
 import os
 # Funciones para crear el hash de una contraseña y para comprobarla después
 from werkzeug.security import generate_password_hash, check_password_hash
 
 # Carpeta en la que está este archivo (MACRODIA/backend)
-CARPETA = os.path.dirname(os.path.abspath(__file__))
+CARPETA: str = os.path.dirname(os.path.abspath(__file__))
 
 # Ruta a la base de datos: sube a MACRODIA con ".." y entra en database
-RUTA_BD = os.path.join(CARPETA, "..", "database", "macrodia.db")
+RUTA_BD: str = os.path.join(CARPETA, "..", "database", "macrodia.db")
 
 # Ruta al CSV de ingredientes, construida igual que la de la base de datos
-RUTA_CSV = os.path.join(CARPETA, "..", "database", "ingredientes.csv")
+RUTA_CSV: str = os.path.join(CARPETA, "..", "database", "ingredientes.csv")
 
 
-def conectar():
-    """Abre la base de datos y la deja lista para usar."""
-    conexion = sqlite3.connect(RUTA_BD)
+def conectar() -> sqlite3.Connection:
+    """Abre la base de datos y la deja lista para usar.
+    Devuelve la conexión: hay que cerrarla con close() al terminar."""
+    conexion: sqlite3.Connection = sqlite3.connect(RUTA_BD)
     # Activa las claves foráneas (en SQLite vienen apagadas en cada conexión)
     conexion.execute("PRAGMA foreign_keys = ON")
     # Permite leer las columnas por su nombre: fila["email"]
@@ -23,11 +25,11 @@ def conectar():
     return conexion
 
 
-def guardar_ingredientes():
+def guardar_ingredientes() -> None:
     """Guarda los ingredientes del CSV en la tabla ingredientes.
     Ejecutar solo una vez: la segunda daría error por el UNIQUE del nombre."""
     # Abre la conexión con la base de datos
-    conexion = conectar()
+    conexion: sqlite3.Connection = conectar()
 
     # Abre el CSV (utf-8 para que lea bien las tildes y la ñ)
     fichero = open(RUTA_CSV, "r", encoding="utf-8")
@@ -38,15 +40,15 @@ def guardar_ingredientes():
     # Recorre el resto de líneas: cada una es un ingrediente
     for linea in fichero:
         # Quita el salto de línea y separa los valores por las comas
-        campos = linea.strip().split(",")
+        campos: list[str] = linea.strip().split(",")
 
         # Guarda cada valor en su variable (los números pasan de texto a float)
-        nombre = campos[0]
-        gramos = float(campos[1])
-        calorias = float(campos[2])
-        carbohidratos = float(campos[3])
-        proteinas = float(campos[4])
-        grasas = float(campos[5])
+        nombre: str = campos[0]
+        gramos: float = float(campos[1])
+        calorias: float = float(campos[2])
+        carbohidratos: float = float(campos[3])
+        proteinas: float = float(campos[4])
+        grasas: float = float(campos[5])
 
         # Inserta el ingrediente en la tabla (un ? por cada valor)
         conexion.execute(
@@ -62,15 +64,78 @@ def guardar_ingredientes():
     conexion.close()
 
 
-def crear_usuario(email, usuario, contrasena):
+def buscar_ingrediente(nombre: str) -> dict | None:
+    """Busca un ingrediente por su nombre.
+    Devuelve un diccionario con todas sus columnas (id, nombre, gramos,
+    calorias, carbohidratos, proteinas y grasas) o None si no existe."""
+    conexion: sqlite3.Connection = conectar()
+
+    # Busca el ingrediente por su nombre (la coma hace que sea una tupla)
+    fila: sqlite3.Row | None = conexion.execute(
+        "SELECT * FROM ingredientes WHERE nombre = ?",
+        (nombre,)
+    ).fetchone()
+
+    # Ya tenemos los datos, así que cerramos la conexión
+    conexion.close()
+
+    # Si fetchone() devuelve None, ese ingrediente no existe
+    if fila is None:
+        return None
+
+    # Convierte la fila entera en un diccionario (con todas las columnas, id incluido)
+    return dict(fila)
+
+
+def crear_comida(usuario_id: int, fecha: str, tipo: str,
+                 ingredientes: list[tuple[int, float]]) -> int | None:
+    """Guarda una comida nueva con todos sus ingredientes.
+
+    usuario_id: id del usuario al que pertenece la comida.
+    fecha: fecha de la comida en formato 'AAAA-MM-DD'.
+    tipo: desayuno, comida, merienda, cena...
+    ingredientes: lista de tuplas (ingrediente_id, gramos comidos),
+                  por ejemplo [(1, 150), (50, 200)].
+
+    Devuelve el id de la comida creada, o None si algún id no existe
+    (en ese caso no se guarda nada, ni la comida ni sus ingredientes)."""
+    conexion: sqlite3.Connection = conectar()
+    try:
+        # 1. Guarda la comida y se queda con el cursor para saber qué id le ha dado SQLite
+        cursor: sqlite3.Cursor = conexion.execute(
+            "INSERT INTO comidas(usuario_id,fecha,tipo) VALUES(?,?,?)",
+            (usuario_id, fecha, tipo)
+        )
+        # lastrowid: id de la fila que se acaba de crear (la comida)
+        comida_id: int | None = cursor.lastrowid
+
+        # 2. Guarda cada ingrediente de la lista, apuntando a esa comida
+        for ingrediente_id, gramos in ingredientes:
+            conexion.execute(
+                "INSERT INTO comida_ingredientes(comida_id,ingrediente_id,gramos) VALUES(?,?,?)",
+                (comida_id, ingrediente_id, gramos)
+            )
+
+        # 3. Un solo commit: se guarda la comida con todos sus ingredientes a la vez
+        conexion.commit()
+        return comida_id
+    except sqlite3.IntegrityError:
+        # Salta si el usuario o algún ingrediente no existe (FOREIGN KEY).
+        # Como no se ha hecho commit, no se guarda nada
+        return None
+    finally:
+        # Se ejecuta siempre, haya error o no
+        conexion.close()
+
+
+def crear_usuario(email: str, usuario: str, contrasena: str) -> bool:
     """Crea un usuario nuevo con la contraseña cifrada.
-    Devuelve True si se crea y False si la contraseña es corta
-    o si el email o el nombre de usuario ya existen."""
-
+    Devuelve True si se crea y False si el email o el nombre de usuario ya existen.
+    La longitud de la contraseña se comprueba antes, en la ruta /registro de app.py."""
     # Convierte la contraseña en un hash (lo único que se guarda)
-    contrasena_hash = generate_password_hash(contrasena)
+    contrasena_hash: str = generate_password_hash(contrasena)
 
-    conexion = conectar()
+    conexion: sqlite3.Connection = conectar()
     try:
         # Guarda el usuario (un ? por cada valor, en el orden de las columnas)
         conexion.execute(
@@ -87,14 +152,14 @@ def crear_usuario(email, usuario, contrasena):
         conexion.close()
 
 
-def iniciar_sesion(usuario, contrasena):
+def iniciar_sesion(usuario: str, contrasena: str) -> int | bool:
     """Comprueba el usuario y la contraseña.
-    Devuelve el id del usuario si son correctos y False si no
+    Devuelve el id del usuario (int) si son correctos y False si no
     (porque el usuario no existe o la contraseña no coincide)."""
-    conexion = conectar()
+    conexion: sqlite3.Connection = conectar()
 
     # Busca al usuario por su nombre (la coma hace que sea una tupla)
-    fila = conexion.execute(
+    fila: sqlite3.Row | None = conexion.execute(
         "SELECT * FROM usuarios WHERE nombre_usuario = ?",
         (usuario,)
     ).fetchone()
