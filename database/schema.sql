@@ -44,3 +44,22 @@ CREATE TABLE comida_ingredientes(
     -- ingrediente_id tiene que ser un id que exista en la tabla ingredientes
     FOREIGN KEY (ingrediente_id) REFERENCES ingredientes(id)
 );
+
+CREATE TABLE platos(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER NOT NULL,
+    nombre TEXT NOT NULL,
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
+
+CREATE TABLE plato_ingredientes(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    plato_id INTEGER NOT NULL,
+    ingrediente_id INTEGER NOT NULL,
+    gramos REAL NOT NULL,
+
+    FOREIGN KEY (plato_id) REFERENCES platos(id),
+
+    FOREIGN KEY (ingrediente_id) REFERENCES ingredientes(id)
+
+);

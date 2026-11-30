@@ -128,6 +128,46 @@ def crear_comida(usuario_id: int, fecha: str, tipo: str,
         conexion.close()
 
 
+def crear_plato(usuario_id: int, nombre: str,
+                ingredientes: list[tuple[int, float]]) -> int | None:
+    """Guarda un plato nuevo (una receta) con todos sus ingredientes.
+
+    usuario_id: id del usuario al que pertenece el plato.
+    nombre: nombre del plato, por ejemplo "burrito de carne".
+    ingredientes: lista de tuplas (ingrediente_id, gramos de base de la receta),
+                  por ejemplo [(28, 30), (59, 70)].
+
+    Devuelve el id del plato creado, o None si algún id no existe
+    (en ese caso no se guarda nada, ni el plato ni sus ingredientes)."""
+    conexion: sqlite3.Connection = conectar()
+    try:
+        # 1. Guarda el plato y se queda con el cursor para saber qué id le ha dado SQLite
+        cursor: sqlite3.Cursor = conexion.execute(
+            "INSERT INTO platos(usuario_id,nombre) VALUES(?,?)",
+            (usuario_id, nombre)
+        )
+        # lastrowid: id de la fila que se acaba de crear (el plato)
+        plato_id: int | None = cursor.lastrowid
+
+        # 2. Guarda cada ingrediente de la receta con sus gramos de base, apuntando a ese plato
+        for ingrediente_id, gramos in ingredientes:
+            conexion.execute(
+                "INSERT INTO plato_ingredientes(plato_id,ingrediente_id,gramos) VALUES(?,?,?)",
+                (plato_id, ingrediente_id, gramos)
+            )
+
+        # 3. Un solo commit: se guarda el plato con todos sus ingredientes a la vez
+        conexion.commit()
+        return plato_id
+    except sqlite3.IntegrityError:
+        # Salta si el usuario o algún ingrediente no existe (FOREIGN KEY).
+        # Como no se ha hecho commit, no se guarda nada
+        return None
+    finally:
+        # Se ejecuta siempre, haya error o no
+        conexion.close()
+
+
 def crear_usuario(email: str, usuario: str, contrasena: str) -> bool:
     """Crea un usuario nuevo con la contraseña cifrada.
     Devuelve True si se crea y False si el email o el nombre de usuario ya existen.
