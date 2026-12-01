@@ -60,7 +60,13 @@
             </div>
             <button class="boton boton-secundario" type="button" id="anadir">Añadir</button>
           </div>
+          <p class="pista">Elige un ingrediente, pon los gramos y pulsa Añadir (o Enter). Puedes añadir todos los que quieras.</p>
+
+          <!-- Macros del ingrediente elegido en el buscador -->
+          <div class="ficha oculto" id="ficha"></div>
+
           <ul class="anadidos" id="anadidos"></ul>
+          <div class="total-lista oculto" id="total"></div>
           <div class="acciones-formulario">
             <button class="boton" type="button" id="guardar-ingredientes">Guardar comida</button>
             <p class="mensaje" id="mensaje-ingredientes" role="alert"></p>
@@ -84,6 +90,9 @@
                 <input id="gramos-plato" type="number" inputmode="decimal" min="1" max="10000" placeholder="150">
               </div>
             </div>
+
+            <!-- Qué lleva el plato elegido y cuánto tiene lo que te has comido -->
+            <div class="ficha" id="ficha-plato"></div>
             <div class="acciones-formulario">
               <button class="boton" type="button" id="guardar-plato">Guardar comida</button>
               <p class="mensaje" id="mensaje-plato" role="alert"></p>
@@ -104,6 +113,7 @@
   </div>
   <script src="/js/api.js"></script>
   <script src="/js/menu.js"></script>
+  <script src="/js/lista-ingredientes.js"></script>
   <script src="/js/buscador.js"></script>
   <script src="/js/comidas-dia.js"></script>
   <script src="/js/registrar.js"></script>

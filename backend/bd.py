@@ -92,8 +92,9 @@ def buscar_ingredientes(texto: str) -> list[dict]:
 
     texto: lo que ha escrito el usuario, por ejemplo "po".
 
-    Devuelve una lista de hasta 10 diccionarios con el id y el nombre de cada ingrediente.
-    Primero salen los que empiezan por ese texto (pollo entero, pomelo...)
+    Devuelve una lista de hasta 10 diccionarios con el id, el nombre y los valores
+    de referencia de cada ingrediente (gramos, calorias, carbohidratos, proteinas, grasas),
+    para que el frontend pueda enseñar sus macros. Primero salen los que empiezan por ese texto (pollo entero, pomelo...)
     y después los que lo contienen en medio (pechuga de pollo...)."""
     conexion: sqlite3.Connection = conectar()
 
@@ -105,7 +106,7 @@ def buscar_ingredientes(texto: str) -> list[dict]:
 
     filas: list[sqlite3.Row] = conexion.execute(
         """
-        SELECT id, nombre
+        SELECT id, nombre, gramos, calorias, carbohidratos, proteinas, grasas
         FROM ingredientes
         WHERE nombre LIKE ?
         -- CASE: los que empiezan por el texto valen 0 y el resto 1, así salen primero
@@ -119,6 +120,28 @@ def buscar_ingredientes(texto: str) -> list[dict]:
     conexion.close()
 
     # Convierte cada fila en un diccionario (si no encuentra nada, queda una lista vacía)
+    return [dict(fila) for fila in filas]
+
+
+def obtener_todos_ingredientes() -> list[dict]:
+    """Devuelve todos los ingredientes de la tabla, ordenados por nombre,
+    con sus valores de referencia (normalmente por 100 g).
+    Se usa en la página "Ingredientes" para enseñar la tabla completa de macros."""
+    conexion: sqlite3.Connection = conectar()
+
+    # Sin WHERE: queremos todas las filas
+    filas: list[sqlite3.Row] = conexion.execute(
+        """
+        SELECT id, nombre, gramos, calorias, carbohidratos, proteinas, grasas
+        FROM ingredientes
+        ORDER BY nombre
+        """
+    ).fetchall()
+
+    # Ya tenemos los datos, así que cerramos la conexión
+    conexion.close()
+
+    # Convierte cada fila en un diccionario
     return [dict(fila) for fila in filas]
 
 

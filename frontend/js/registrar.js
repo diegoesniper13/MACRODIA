@@ -42,84 +42,28 @@ botonIngredientes.addEventListener("click", () => cambiarModo(false));
 botonPlato.addEventListener("click", () => cambiarModo(true));
 
 // ---------- Forma 1: ingredientes sueltos ----------
-const campoBuscar = document.getElementById("buscar");
-const campoGramos = document.getElementById("gramos");
+// El buscador, la ficha del ingrediente y la lista de añadidos vienen de lista-ingredientes.js
 const mensajeIngredientes = document.getElementById("mensaje-ingredientes");
-let ingredienteElegido = null;    // { id, nombre } del buscador, o null
-const anadidos = [];              // ingredientes de la comida: [{ nombre, gramos }]
-
-// Al elegir en el buscador, se guarda y el cursor salta a los gramos
-crearBuscador(campoBuscar, document.getElementById("resultados"), (ingrediente) => {
-  ingredienteElegido = ingrediente;
-  if (ingrediente) campoGramos.focus();
+const comida = crearListaIngredientes({
+  buscar: document.getElementById("buscar"),
+  gramos: document.getElementById("gramos"),
+  resultados: document.getElementById("resultados"),
+  anadir: document.getElementById("anadir"),
+  ficha: document.getElementById("ficha"),
+  lista: document.getElementById("anadidos"),
+  total: document.getElementById("total"),
+  mensaje: mensajeIngredientes,
+  textoTotal: "La comida"
 });
-
-// Dibuja la lista de ingredientes añadidos, cada uno con su botón para quitarlo
-function pintarAnadidos() {
-  const lista = document.getElementById("anadidos");
-  lista.innerHTML = "";
-  anadidos.forEach((ingrediente, posicion) => {
-    const elemento = document.createElement("li");
-    const nombre = document.createElement("span");
-    nombre.textContent = ingrediente.nombre;
-    const gramos = document.createElement("span");
-    gramos.className = "gramos numero";
-    gramos.textContent = decimal(ingrediente.gramos) + " g";
-    const quitar = document.createElement("button");
-    quitar.type = "button";
-    quitar.className = "quitar";
-    quitar.textContent = "×";
-    quitar.setAttribute("aria-label", "Quitar " + ingrediente.nombre);
-    quitar.addEventListener("click", () => {
-      anadidos.splice(posicion, 1);   // lo quita de la lista
-      pintarAnadidos();
-    });
-    elemento.append(nombre, gramos, quitar);
-    lista.appendChild(elemento);
-  });
-}
-
-// Lee un número de gramos (acepta la coma española); devuelve null si no es válido
-function leerGramos(campo) {
-  const valor = Number(campo.value.replace(",", "."));
-  return campo.value !== "" && valor > 0 && valor <= 10000 ? valor : null;
-}
-
-// Botón "Añadir" (o Enter en los gramos)
-function anadir() {
-  const gramos = leerGramos(campoGramos);
-  if (!ingredienteElegido) {
-    mostrarMensaje(mensajeIngredientes, "Elige un ingrediente de la lista del buscador.");
-    campoBuscar.focus();
-    return;
-  }
-  if (gramos === null) {
-    mostrarMensaje(mensajeIngredientes, "Escribe los gramos que has comido.");
-    campoGramos.focus();
-    return;
-  }
-  anadidos.push({ nombre: ingredienteElegido.nombre, gramos: gramos });
-  pintarAnadidos();
-  mostrarMensaje(mensajeIngredientes, "");
-  // Deja el buscador listo para el siguiente ingrediente
-  campoBuscar.value = "";
-  campoGramos.value = "";
-  ingredienteElegido = null;
-  campoBuscar.focus();
-}
-document.getElementById("anadir").addEventListener("click", anadir);
-campoGramos.addEventListener("keydown", (evento) => { if (evento.key === "Enter") anadir(); });
 
 // Botón "Guardar comida"
 document.getElementById("guardar-ingredientes").addEventListener("click", async () => {
-  if (anadidos.length === 0) {
-    mostrarMensaje(mensajeIngredientes, "Añade al menos un ingrediente.");
-    return;
-  }
+  // Añade el ingrediente que esté a medias y comprueba que hay al menos uno
+  if (!comida.prepararParaGuardar()) return;
   const respuesta = await pedir("/comidas", "POST", {
     fecha: campoFecha.value,
     tipo: campoTipo.value,
-    ingredientes: anadidos
+    ingredientes: comida.obtener()
   });
   if (!respuesta.ok) {
     mostrarMensaje(mensajeIngredientes, respuesta.datos.error || "No se ha podido guardar la comida.");
@@ -127,8 +71,7 @@ document.getElementById("guardar-ingredientes").addEventListener("click", async 
   }
   mostrarMensaje(mensajeIngredientes, "Comida guardada.", "ok");
   mostrarResumen(respuesta.datos.totales);
-  anadidos.length = 0;      // vacía la lista para la siguiente comida
-  pintarAnadidos();
+  comida.vaciar();      // vacía la lista para la siguiente comida
   cargarComidasDia();
 });
 
@@ -137,11 +80,13 @@ const campoPlato = document.getElementById("plato");
 const campoGramosPlato = document.getElementById("gramos-plato");
 const mensajePlato = document.getElementById("mensaje-plato");
 
+let platos = [];      // tus platos, con sus ingredientes y los totales de la receta entera
+
 // Rellena el desplegable con tus platos (o enseña cómo crear uno si no tienes)
 async function cargarPlatos() {
   const respuesta = await pedir("/platos");
   if (!respuesta.ok) return;
-  const platos = respuesta.datos.platos;
+  platos = respuesta.datos.platos;
   document.getElementById("sin-platos").classList.toggle("oculto", platos.length > 0);
   document.getElementById("con-platos").classList.toggle("oculto", platos.length === 0);
   campoPlato.innerHTML = "";
@@ -151,7 +96,44 @@ async function cargarPlatos() {
     opcion.textContent = plato.nombre;
     campoPlato.appendChild(opcion);
   }
+  pintarFichaPlato();
 }
+
+// Debajo del desplegable: qué lleva el plato elegido, sus macros por 100 g
+// y, si has puesto los gramos, las macros de lo que te has comido
+function pintarFichaPlato() {
+  const ficha = document.getElementById("ficha-plato");
+  ficha.textContent = "";
+  const plato = platos.find((p) => String(p.id) === campoPlato.value);
+  if (!plato) return;
+
+  const ingredientes = document.createElement("p");
+  ingredientes.className = "ficha-titulo";
+  ingredientes.textContent = "Lleva " + plato.ingredientes
+    .map((ingrediente) => ingrediente.nombre + " " + decimal(ingrediente.gramos) + " g")
+    .join(", ");
+  ficha.appendChild(ingredientes);
+
+  // Una fila de la ficha: etiqueta a la izquierda y macros a la derecha
+  function fila(texto, macros, destacada) {
+    const elemento = document.createElement("div");
+    elemento.className = destacada ? "ficha-fila destacada" : "ficha-fila";
+    const etiqueta = document.createElement("span");
+    etiqueta.className = "ficha-etiqueta";
+    etiqueta.textContent = texto;
+    const cifras = document.createElement("span");
+    pintarCifras(cifras, macros);
+    elemento.append(etiqueta, cifras);
+    ficha.appendChild(elemento);
+  }
+
+  // La receta entera tratada como un solo "ingrediente" de plato.totales.gramos gramos
+  fila("Receta entera (" + decimal(plato.totales.gramos) + " g)", plato.totales, false);
+  const gramos = leerGramos(campoGramosPlato);
+  if (gramos !== null) fila("En " + decimal(gramos) + " g", escalarMacros(plato.totales, gramos), true);
+}
+campoPlato.addEventListener("change", pintarFichaPlato);
+campoGramosPlato.addEventListener("input", pintarFichaPlato);
 
 document.getElementById("guardar-plato").addEventListener("click", async () => {
   const gramos = leerGramos(campoGramosPlato);
@@ -172,6 +154,7 @@ document.getElementById("guardar-plato").addEventListener("click", async () => {
   mostrarMensaje(mensajePlato, "Comida guardada.", "ok");
   mostrarResumen(respuesta.datos.totales);
   campoGramosPlato.value = "";
+  pintarFichaPlato();
   cargarComidasDia();
 });
 

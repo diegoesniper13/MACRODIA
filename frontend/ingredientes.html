@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ingredientes · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-pagina="ingredientes">
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="cabecera">
+        <div>
+          <h1>Ingredientes</h1>
+          <p>Lo que tiene cada ingrediente. Pulsa en una columna para ordenar, por ejemplo de más a menos proteína.</p>
+        </div>
+      </header>
+
+      <section class="bloque">
+        <!-- Filtro por nombre y gramos para los que se calcula la tabla -->
+        <div class="fila">
+          <div class="campo">
+            <label for="filtro">Buscar</label>
+            <input id="filtro" autocomplete="off" placeholder="Pollo, arroz, yogur…">
+          </div>
+          <div class="campo estrecho">
+            <label for="gramos-tabla">Cifras para</label>
+            <div class="campo-con-unidad">
+              <input id="gramos-tabla" type="number" inputmode="decimal" min="1" max="10000" value="100">
+              <span>g</span>
+            </div>
+          </div>
+        </div>
+        <p class="pista numero" id="cuantos"></p>
+
+        <div class="tabla-envoltorio">
+          <table class="tabla-ingredientes">
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-columna="nombre">Ingrediente</button></th>
+                <th scope="col" class="cifra"><button type="button" data-columna="calorias">Kcal</button></th>
+                <th scope="col" class="cifra proteinas"><button type="button" data-columna="proteinas">Proteína</button></th>
+                <th scope="col" class="cifra carbohidratos"><button type="button" data-columna="carbohidratos">Carbohidratos</button></th>
+                <th scope="col" class="cifra grasas"><button type="button" data-columna="grasas">Grasas</button></th>
+              </tr>
+            </thead>
+            <tbody id="filas"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/ingredientes.js"></script>
+</body>
+</html>

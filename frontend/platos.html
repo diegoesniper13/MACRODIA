@@ -39,9 +39,13 @@
             </div>
             <button class="boton boton-secundario" type="button" id="anadir">Añadir</button>
           </div>
+          <p class="pista">Elige un ingrediente, pon sus gramos y pulsa Añadir (o Enter). Repite con cada ingrediente del plato.</p>
+
+          <!-- Macros del ingrediente elegido en el buscador -->
+          <div class="ficha oculto" id="ficha"></div>
 
           <ul class="anadidos" id="anadidos"></ul>
-          <p class="mensaje numero" id="peso-total"></p>
+          <div class="total-lista oculto" id="total"></div>
 
           <div class="acciones-formulario">
             <button class="boton" type="button" id="guardar">Guardar plato</button>
@@ -53,6 +57,7 @@
         <!-- Platos que ya tienes -->
         <section class="bloque">
           <h2>Tus platos</h2>
+          <p class="pista">Las cifras son de la receta entera, con los gramos que pusiste al crearla.</p>
           <ul class="lista-platos" id="lista-platos"></ul>
         </section>
       </div>
@@ -60,6 +65,7 @@
   </div>
   <script src="/js/api.js"></script>
   <script src="/js/menu.js"></script>
+  <script src="/js/lista-ingredientes.js"></script>
   <script src="/js/buscador.js"></script>
   <script src="/js/platos.js"></script>
 </body>

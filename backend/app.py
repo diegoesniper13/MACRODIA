@@ -48,11 +48,14 @@ app: Flask = Flask(__name__, static_folder=CARPETA_FRONTEND, static_url_path="")
 
 # La clave secreta sirve para firmar la cookie de sesión. Sin ella, cualquiera podría falsificarla.
 # Se lee del .env, que no se sube a Git. Si falta, el servidor no arranca (a propósito).
-app.secret_key = os.environ["SECRET_KEY"]
+# Se guarda primero en una variable de tipo str: app.secret_key puede ser str, bytes o None,
+# y VS Code marcaría como error hacer len() de algo que podría ser None.
+clave_secreta: str = os.environ["SECRET_KEY"]
 
 # Una clave corta se podría adivinar probando: exigimos al menos 32 caracteres.
-if len(app.secret_key) < 32:
+if len(clave_secreta) < 32:
     raise RuntimeError("SECRET_KEY es demasiado corta: usa al menos 32 caracteres aleatorios")
+app.secret_key = clave_secreta
 
 # ENTORNO=produccion en el .env solo si algún día la subes a un servidor de verdad.
 # En tu ordenador no hace falta ponerlo.
@@ -519,7 +522,11 @@ def crear_plato() -> tuple[Response, int]:
 
 @app.route("/platos", methods=["GET"])
 def ver_platos() -> tuple[Response, int]:
-    """Devuelve la lista de platos (id y nombre) del usuario que ha iniciado sesión."""
+    """Devuelve los platos del usuario que ha iniciado sesión: su id, su nombre,
+    sus ingredientes con los gramos de base y los totales de la receta entera, por ejemplo:
+    {"platos": [{"id": 1, "nombre": "bocata de mortadela",
+                 "ingredientes": [{"nombre": "pan blanco", "gramos": 80}, ...],
+                 "totales": {"gramos": 120, "calorias": 336.4, ...}}]}"""
     # 1. Comprueba que hay sesión
     usuario_id: int | None = session.get("usuario_id")
     if usuario_id is None:
@@ -528,6 +535,15 @@ def ver_platos() -> tuple[Response, int]:
 
     # 2. Pide sus platos a la base de datos (lista vacía si no tiene)
     platos: list[dict] = bd.obtener_platos(usuario_id)
+
+    # 3. A cada plato le añade sus ingredientes y las macros de la receta entera,
+    #    para que el frontend pueda enseñar qué lleva y cuánto tiene
+    for plato in platos:
+        filas: list[dict] = bd.obtener_plato(plato["id"], usuario_id)
+        # Macros de cada ingrediente con sus gramos de base
+        calculados: list[dict] = [comidas.macros_ingrediente(fila, fila["gramos_base"]) for fila in filas]
+        plato["ingredientes"] = [{"nombre": fila["nombre"], "gramos": fila["gramos_base"]} for fila in filas]
+        plato["totales"] = comidas.macros_totales(calculados)
 
     # 200: todo bien
     return jsonify({"platos": platos}), 200
@@ -618,7 +634,8 @@ def comer_plato() -> tuple[Response, int]:
 # ---------------------------------------------------------------
 @app.route("/ingredientes", methods=["GET"])
 def buscar_ingredientes() -> tuple[Response, int]:
-    """Buscador de ingredientes: devuelve hasta 10 ingredientes cuyo nombre contiene el texto.
+    """Buscador de ingredientes: devuelve hasta 10 ingredientes cuyo nombre contiene el texto,
+    con sus macros de referencia (por 100 g) para que se vean al buscar.
     El texto llega en la URL, por ejemplo: GET /ingredientes?buscar=pollo"""
     # 1. Comprueba que hay sesión
     usuario_id: int | None = session.get("usuario_id")
@@ -643,6 +660,23 @@ def buscar_ingredientes() -> tuple[Response, int]:
     # 200: todo bien (si no encuentra nada, devuelve la lista vacía)
     return jsonify({"ingredientes": resultados}), 200
 
+
+
+@app.route("/ingredientes/todos", methods=["GET"])
+def ver_todos_ingredientes() -> tuple[Response, int]:
+    """Devuelve todos los ingredientes con sus macros de referencia (por 100 g).
+    Lo usa la página "Ingredientes", que filtra la lista en el navegador según escribes."""
+    # 1. Comprueba que hay sesión
+    usuario_id: int | None = session.get("usuario_id")
+    if usuario_id is None:
+        # 401: no ha iniciado sesión
+        return jsonify({"error": "inicia sesion antes"}), 401
+
+    # 2. Pide todos los ingredientes a la base de datos
+    ingredientes: list[dict] = bd.obtener_todos_ingredientes()
+
+    # 200: todo bien
+    return jsonify({"ingredientes": ingredientes}), 200
 
 # ---------------------------------------------------------------
 # USUARIO Y OBJETIVOS DIARIOS

@@ -1,80 +1,24 @@
 // platos.js
 // Crea platos (recetas) con sus ingredientes y gramos de base -> POST /platos
-// y enseña la lista de platos que ya tienes -> GET /platos
+// y enseña la lista de platos que ya tienes, con lo que llevan y sus macros -> GET /platos
+// El buscador, la ficha del ingrediente y la lista de añadidos vienen de lista-ingredientes.js
 
 const campoNombre = document.getElementById("nombre");
-const campoBuscar = document.getElementById("buscar");
-const campoGramos = document.getElementById("gramos");
 const mensaje = document.getElementById("mensaje");
 const resumen = document.getElementById("resumen");
-let ingredienteElegido = null;    // { id, nombre } del buscador, o null
-const anadidos = [];              // ingredientes de la receta: [{ nombre, gramos }]
 
-// Al elegir en el buscador, se guarda y el cursor salta a los gramos
-crearBuscador(campoBuscar, document.getElementById("resultados"), (ingrediente) => {
-  ingredienteElegido = ingrediente;
-  if (ingrediente) campoGramos.focus();
+// Buscador + gramos + Añadir, con la ficha de macros y el total de la receta
+const receta = crearListaIngredientes({
+  buscar: document.getElementById("buscar"),
+  gramos: document.getElementById("gramos"),
+  resultados: document.getElementById("resultados"),
+  anadir: document.getElementById("anadir"),
+  ficha: document.getElementById("ficha"),
+  lista: document.getElementById("anadidos"),
+  total: document.getElementById("total"),
+  mensaje: mensaje,
+  textoTotal: "La receta"
 });
-
-// Dibuja los ingredientes de la receta y el peso total
-function pintarAnadidos() {
-  const lista = document.getElementById("anadidos");
-  lista.innerHTML = "";
-  anadidos.forEach((ingrediente, posicion) => {
-    const elemento = document.createElement("li");
-    const nombre = document.createElement("span");
-    nombre.textContent = ingrediente.nombre;
-    const gramos = document.createElement("span");
-    gramos.className = "gramos numero";
-    gramos.textContent = decimal(ingrediente.gramos) + " g";
-    const quitar = document.createElement("button");
-    quitar.type = "button";
-    quitar.className = "quitar";
-    quitar.textContent = "×";
-    quitar.setAttribute("aria-label", "Quitar " + ingrediente.nombre);
-    quitar.addEventListener("click", () => {
-      anadidos.splice(posicion, 1);
-      pintarAnadidos();
-    });
-    elemento.append(nombre, gramos, quitar);
-    lista.appendChild(elemento);
-  });
-
-  // Peso de la receta entera: es el que se usará para repartir el peso al comértelo
-  const total = anadidos.reduce((suma, ingrediente) => suma + ingrediente.gramos, 0);
-  document.getElementById("peso-total").textContent =
-    anadidos.length > 0 ? `La receta pesa ${decimal(total)} g en total.` : "";
-}
-
-// Lee un número de gramos (acepta la coma española); devuelve null si no es válido
-function leerGramos(campo) {
-  const valor = Number(campo.value.replace(",", "."));
-  return campo.value !== "" && valor > 0 && valor <= 10000 ? valor : null;
-}
-
-// Botón "Añadir" (o Enter en los gramos)
-function anadir() {
-  const gramos = leerGramos(campoGramos);
-  if (!ingredienteElegido) {
-    mostrarMensaje(mensaje, "Elige un ingrediente de la lista del buscador.");
-    campoBuscar.focus();
-    return;
-  }
-  if (gramos === null) {
-    mostrarMensaje(mensaje, "Escribe los gramos que lleva la receta.");
-    campoGramos.focus();
-    return;
-  }
-  anadidos.push({ nombre: ingredienteElegido.nombre, gramos: gramos });
-  pintarAnadidos();
-  mostrarMensaje(mensaje, "");
-  campoBuscar.value = "";
-  campoGramos.value = "";
-  ingredienteElegido = null;
-  campoBuscar.focus();
-}
-document.getElementById("anadir").addEventListener("click", anadir);
-campoGramos.addEventListener("keydown", (evento) => { if (evento.key === "Enter") anadir(); });
 
 // Botón "Guardar plato"
 document.getElementById("guardar").addEventListener("click", async () => {
@@ -84,12 +28,10 @@ document.getElementById("guardar").addEventListener("click", async () => {
     campoNombre.focus();
     return;
   }
-  if (anadidos.length === 0) {
-    mostrarMensaje(mensaje, "Añade al menos un ingrediente.");
-    return;
-  }
+  // Añade el ingrediente que esté a medias y comprueba que hay al menos uno
+  if (!receta.prepararParaGuardar()) return;
 
-  const respuesta = await pedir("/platos", "POST", { nombre: nombre, ingredientes: anadidos });
+  const respuesta = await pedir("/platos", "POST", { nombre: nombre, ingredientes: receta.obtener() });
   if (!respuesta.ok) {
     mostrarMensaje(mensaje, respuesta.datos.error || "No se ha podido guardar el plato.");
     return;
@@ -99,35 +41,26 @@ document.getElementById("guardar").addEventListener("click", async () => {
   const totales = respuesta.datos.totales;
   mostrarMensaje(mensaje, "Plato guardado.", "ok");
   resumen.textContent = "";
-  const partes = [
-    ["Receta entera", decimal(totales.gramos) + " g"],
-    ["Calorías", entero(totales.calorias) + " kcal"],
-    ["Proteína", decimal(totales.proteinas) + " g"],
-    ["Carbohidratos", decimal(totales.carbohidratos) + " g"],
-    ["Grasas", decimal(totales.grasas) + " g"]
-  ];
-  for (const [texto, valor] of partes) {
-    const parte = document.createElement("span");
-    const fuerte = document.createElement("strong");
-    fuerte.textContent = valor;
-    parte.append(texto + ": ", fuerte);
-    resumen.appendChild(parte);
-  }
+  const etiqueta = document.createElement("span");
+  etiqueta.className = "total-etiqueta";
+  etiqueta.textContent = "Receta entera: " + decimal(totales.gramos) + " g";
+  const cifras = document.createElement("span");
+  pintarCifras(cifras, totales);
+  resumen.append(etiqueta, cifras);
   resumen.classList.remove("oculto");
 
   // Deja el formulario vacío para el siguiente plato y actualiza la lista
   campoNombre.value = "";
-  anadidos.length = 0;
-  pintarAnadidos();
+  receta.vaciar();
   cargarPlatos();
 });
 
-// Lista de tus platos
+// Lista de tus platos: nombre, peso y macros de la receta entera, y qué lleva
 async function cargarPlatos() {
   const respuesta = await pedir("/platos");
   if (!respuesta.ok) return;
   const lista = document.getElementById("lista-platos");
-  lista.innerHTML = "";
+  lista.textContent = "";
   if (respuesta.datos.platos.length === 0) {
     const vacio = document.createElement("li");
     vacio.className = "vacio";
@@ -137,7 +70,30 @@ async function cargarPlatos() {
   }
   for (const plato of respuesta.datos.platos) {
     const elemento = document.createElement("li");
-    elemento.textContent = plato.nombre;
+
+    // Nombre y peso de la receta
+    const cabecera = document.createElement("div");
+    cabecera.className = "plato-cabecera";
+    const nombre = document.createElement("span");
+    nombre.className = "plato-nombre";
+    nombre.textContent = plato.nombre;          // textContent: lo escribió el usuario
+    const peso = document.createElement("span");
+    peso.className = "gramos numero";
+    peso.textContent = decimal(plato.totales.gramos) + " g";
+    cabecera.append(nombre, peso);
+
+    // Macros de la receta entera
+    const cifras = document.createElement("div");
+    pintarCifras(cifras, plato.totales);
+
+    // Qué lleva: "pan blanco 80 g, mortadela 40 g"
+    const ingredientes = document.createElement("p");
+    ingredientes.className = "plato-ingredientes";
+    ingredientes.textContent = plato.ingredientes
+      .map((ingrediente) => ingrediente.nombre + " " + decimal(ingrediente.gramos) + " g")
+      .join(", ");
+
+    elemento.append(cabecera, cifras, ingredientes);
     lista.appendChild(elemento);
   }
 }

@@ -4,7 +4,9 @@
 // Se puede usar con el ratón o con el teclado (flechas arriba/abajo, Enter y Escape).
 //
 // Uso:  crearBuscador(campoDeTexto, listaDeResultados, (ingrediente) => { ... });
-// La función del final se llama cuando eliges un ingrediente, con { id, nombre }.
+// La función del final se llama cuando eliges un ingrediente, con { id, nombre } y sus macros
+// por 100 g (gramos, calorias, carbohidratos, proteinas, grasas).
+// Necesita lista-ingredientes.js cargado antes (usa pintarCifras).
 
 function crearBuscador(campo, lista, alElegir) {
   let resultados = [];        // los ingredientes que se están enseñando
@@ -31,7 +33,16 @@ function crearBuscador(campo, lista, alElegir) {
       const elemento = document.createElement("li");
       const boton = document.createElement("button");
       boton.type = "button";
-      boton.textContent = ingrediente.nombre;    // textContent: nunca se interpreta como HTML
+      // Nombre y, debajo, sus macros por 100 g (si el servidor las manda)
+      const nombre = document.createElement("span");
+      nombre.className = "resultado-nombre";
+      nombre.textContent = ingrediente.nombre;    // textContent: nunca se interpreta como HTML
+      boton.appendChild(nombre);
+      if (ingrediente.calorias !== undefined) {
+        const cifras = document.createElement("span");
+        pintarCifras(cifras, ingrediente);          // está en lista-ingredientes.js
+        boton.appendChild(cifras);
+      }
       if (posicion === elegido) boton.classList.add("elegido");
       // mousedown en vez de click: así se elige antes de que el campo pierda el foco
       boton.addEventListener("mousedown", (evento) => {

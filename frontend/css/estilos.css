@@ -338,7 +338,7 @@ input:focus, select:focus { outline: none; border-color: var(--hoja); box-shadow
 /* Ingredientes añadidos a la comida o al plato que se está montando */
 .anadidos { list-style: none; margin: 20px 0 0; padding: 0; }
 .anadidos li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linea); }
-.anadidos li span:first-child { flex: 1; }
+.anadidos li .anadido-texto { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .anadidos li .gramos { color: var(--gris); }
 .quitar {
   width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
@@ -353,11 +353,73 @@ input:focus, select:focus { outline: none; border-color: var(--hoja); box-shadow
 .resumen strong { font-variant-numeric: tabular-nums; }
 
 .lista-platos { list-style: none; margin: 0; padding: 0; }
-.lista-platos li { padding: 12px 0; border-top: 1px solid var(--linea); font-weight: 500; }
+.lista-platos li { padding: 14px 0; border-top: 1px solid var(--linea); }
 .lista-platos li:first-child { border-top: none; padding-top: 0; }
+.lista-platos li.vacio { border-top: none; }
+.plato-cabecera { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.plato-nombre { font-weight: 700; }
+.plato-cabecera .gramos { color: var(--gris); }
+.plato-ingredientes { color: var(--gris); font-size: 13px; margin-top: 6px; line-height: 1.45; }
 
 .dos-columnas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
 .dos-columnas .bloque + .bloque { margin-top: 0; }
+
+/* Línea de macros: "165 kcal  P 31 g  C 0 g  G 3,6 g", cada macro con un puntito de su color */
+.cifras-macros { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 13px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.cifras-macros .kcal strong { color: var(--tinta); }
+.cifras-macros .proteinas, .cifras-macros .carbohidratos, .cifras-macros .grasas { display: inline-flex; align-items: center; gap: 5px; }
+.cifras-macros .proteinas::before, .cifras-macros .carbohidratos::before, .cifras-macros .grasas::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+}
+.cifras-macros .proteinas::before { background: var(--proteinas); }
+.cifras-macros .carbohidratos::before { background: var(--carbohidratos); }
+.cifras-macros .grasas::before { background: var(--grasas); }
+
+/* En la lista del buscador: nombre arriba y macros por 100 g debajo */
+.resultados { right: auto; width: max(100%, 420px); }
+.resultados button { display: flex; flex-direction: column; gap: 3px; }
+.resultados .cifras-macros { font-size: 12px; }
+
+/* Texto de ayuda pequeño debajo de un formulario */
+.pista { font-size: 13px; color: var(--gris); margin-top: 10px; }
+.bloque > h2 + .pista { margin: -10px 0 16px; }
+
+/* Ficha del ingrediente (o plato) elegido: sus macros por 100 g y por los gramos escritos */
+.ficha { margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--papel); border: 1px solid var(--linea); }
+.ficha-titulo { font-weight: 700; margin-bottom: 8px; }
+.ficha-fila { display: flex; align-items: center; gap: 16px; padding: 4px 0; }
+.ficha-etiqueta { flex: 0 0 100px; font-size: 13px; color: var(--gris); }
+.ficha-fila.destacada .ficha-etiqueta { color: var(--hoja); font-weight: 700; }
+.ficha-fila.destacada .cifras-macros { font-size: 14px; }
+.ficha:empty { display: none; }
+
+/* Total de lo añadido (la comida o la receta) */
+.total-lista { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 0 0; border-top: 2px solid var(--linea); }
+.total-etiqueta { font-weight: 700; font-variant-numeric: tabular-nums; }
+.total-lista .cifras-macros, .resumen .cifras-macros { font-size: 14px; }
+.resumen { align-items: center; }
+
+/* ---------- Página de ingredientes ---------- */
+.campo-con-unidad { display: flex; align-items: center; gap: 8px; }
+.campo-con-unidad input { flex: 1; min-width: 0; }
+.campo-con-unidad span { color: var(--gris); font-weight: 700; }
+.tabla-envoltorio { margin-top: 16px; max-height: 62vh; overflow-y: auto; border: 1px solid var(--linea); border-radius: 12px; }
+.tabla-ingredientes { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla-ingredientes thead th { position: sticky; top: 0; z-index: 1; background: var(--blanco); border-bottom: 2px solid var(--linea); text-align: left; padding: 0; }
+.tabla-ingredientes th button {
+  width: 100%; padding: 12px 14px; font: inherit; font-weight: 700; color: var(--gris);
+  text-align: inherit; background: none; border: none; cursor: pointer;
+}
+.tabla-ingredientes th button:hover { color: var(--hoja); }
+.tabla-ingredientes th[aria-sort] button { color: var(--tinta); }
+.tabla-ingredientes th[aria-sort="ascending"] button::after { content: " ↑"; }
+.tabla-ingredientes th[aria-sort="descending"] button::after { content: " ↓"; }
+.tabla-ingredientes th.proteinas { box-shadow: inset 0 -3px 0 var(--proteinas); }
+.tabla-ingredientes th.carbohidratos { box-shadow: inset 0 -3px 0 var(--carbohidratos); }
+.tabla-ingredientes th.grasas { box-shadow: inset 0 -3px 0 var(--grasas); }
+.tabla-ingredientes .cifra { text-align: right; }
+.tabla-ingredientes td { padding: 9px 14px; border-top: 1px solid var(--linea); }
+.tabla-ingredientes tbody tr:hover { background: var(--papel); }
 
 /* ---------- 10. Ajustes ---------- */
 .rejilla-campos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
