@@ -168,6 +168,134 @@ def crear_plato(usuario_id: int, nombre: str,
         conexion.close()
 
 
+def obtener_plato(plato_id: int, usuario_id: int) -> list[dict]:
+    """Devuelve los ingredientes de un plato del usuario, con sus valores y sus gramos de base.
+
+    plato_id: id del plato (tabla platos).
+    usuario_id: id del usuario de la sesión (solo puede ver sus propios platos).
+
+    Devuelve una lista de diccionarios, uno por ingrediente, con:
+    id, nombre, gramos (de referencia, normalmente 100), calorias,
+    carbohidratos, proteinas, grasas (por esos gramos de referencia)
+    y gramos_base (los gramos de ese ingrediente en la receta).
+    Si el plato no existe o no es de ese usuario, devuelve una lista vacía."""
+    conexion: sqlite3.Connection = conectar()
+
+    # Une las tres tablas:
+    # - plato_ingredientes: qué ingredientes lleva el plato y cuántos gramos (de base)
+    # - ingredientes: el nombre y los valores de cada ingrediente
+    # - platos: para comprobar que el plato es del usuario de la sesión
+    # Las dos tablas tienen una columna "gramos", así que la de la receta se renombra con AS
+    filas: list[sqlite3.Row] = conexion.execute(
+        """
+        SELECT ingredientes.id,
+               ingredientes.nombre,
+               ingredientes.gramos,
+               ingredientes.calorias,
+               ingredientes.carbohidratos,
+               ingredientes.proteinas,
+               ingredientes.grasas,
+               plato_ingredientes.gramos AS gramos_base
+        FROM plato_ingredientes
+        JOIN ingredientes ON plato_ingredientes.ingrediente_id = ingredientes.id
+        JOIN platos ON plato_ingredientes.plato_id = platos.id
+        WHERE platos.id = ? AND platos.usuario_id = ?
+        """,
+        (plato_id, usuario_id)
+    ).fetchall()
+
+    # Ya tenemos los datos, así que cerramos la conexión
+    conexion.close()
+
+    # Convierte cada fila en un diccionario (si no hay filas, queda una lista vacía)
+    return [dict(fila) for fila in filas]
+
+
+def obtener_comidas_dia(usuario_id: int, fecha: str) -> list[dict]:
+    """Devuelve todo lo que ha comido un usuario en un día, ingrediente a ingrediente.
+
+    usuario_id: id del usuario de la sesión.
+    fecha: día que se quiere ver, en formato 'AAAA-MM-DD'.
+
+    Devuelve una lista de diccionarios, uno por cada ingrediente de cada comida, con:
+    comida_id, tipo (de la comida), id, nombre, gramos (de referencia),
+    calorias, carbohidratos, proteinas, grasas (por esos gramos de referencia)
+    y gramos_comidos (lo que se comió de ese ingrediente).
+    Si ese día no hay comidas, devuelve una lista vacía."""
+    conexion: sqlite3.Connection = conectar()
+
+    # Une las tres tablas:
+    # - comida_ingredientes: qué ingredientes lleva cada comida y cuántos gramos se comieron
+    # - ingredientes: el nombre y los valores de cada ingrediente
+    # - comidas: para filtrar por usuario y fecha, y saber el id y el tipo de cada comida
+    # Hay dos columnas "id" y dos "gramos", así que se renombran con AS
+    filas: list[sqlite3.Row] = conexion.execute(
+        """
+        SELECT comidas.id AS comida_id,
+               comidas.tipo,
+               ingredientes.id,
+               ingredientes.nombre,
+               ingredientes.gramos,
+               ingredientes.calorias,
+               ingredientes.carbohidratos,
+               ingredientes.proteinas,
+               ingredientes.grasas,
+               comida_ingredientes.gramos AS gramos_comidos
+        FROM comida_ingredientes
+        JOIN ingredientes ON comida_ingredientes.ingrediente_id = ingredientes.id
+        JOIN comidas ON comida_ingredientes.comida_id = comidas.id
+        WHERE comidas.usuario_id = ? AND comidas.fecha = ?
+        ORDER BY comidas.id
+        """,
+        (usuario_id, fecha)
+    ).fetchall()
+
+    # Ya tenemos los datos, así que cerramos la conexión
+    conexion.close()
+
+    # Convierte cada fila en un diccionario (si no hay filas, queda una lista vacía)
+    return [dict(fila) for fila in filas]
+
+
+def borrar_comida(comida_id: int, usuario_id: int) -> bool:
+    """Borra una comida del usuario junto con todos sus ingredientes.
+
+    comida_id: id de la comida que se quiere borrar (tabla comidas).
+    usuario_id: id del usuario de la sesión (solo puede borrar sus propias comidas).
+
+    Devuelve True si se ha borrado y False si la comida no existe o es de otro usuario."""
+    conexion: sqlite3.Connection = conectar()
+
+    # 1. Comprueba que la comida existe y es de este usuario
+    comida: sqlite3.Row | None = conexion.execute(
+        "SELECT id FROM comidas WHERE id = ? AND usuario_id = ?",
+        (comida_id, usuario_id)
+    ).fetchone()
+
+    # Si no la encuentra, no borra nada
+    if comida is None:
+        conexion.close()
+        return False
+
+    # 2. Borra primero sus ingredientes: apuntan a la comida con su FOREIGN KEY,
+    # así que si se borrara antes la comida, SQLite daría error
+    conexion.execute(
+        "DELETE FROM comida_ingredientes WHERE comida_id = ?",
+        (comida_id,)
+    )
+
+    # 3. Después borra la comida
+    conexion.execute(
+        "DELETE FROM comidas WHERE id = ?",
+        (comida_id,)
+    )
+
+    # Un solo commit: se borran la comida y sus ingredientes a la vez
+    conexion.commit()
+    conexion.close()
+    return True
+
+
 def crear_usuario(email: str, usuario: str, contrasena: str) -> bool:
     """Crea un usuario nuevo con la contraseña cifrada.
     Devuelve True si se crea y False si el email o el nombre de usuario ya existen.

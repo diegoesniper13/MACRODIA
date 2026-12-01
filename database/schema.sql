@@ -18,7 +18,7 @@ CREATE TABLE usuarios(
     nombre_usuario TEXT NOT NULL UNIQUE,    -- nombre con el que inicia sesión, sin repetir
     hash_contrasena TEXT NOT NULL           -- contraseña cifrada (nunca la contraseña tal cual)
 );
-
+ 
 -- Crear Tabla Comidas
 -- Cada fila es una comida de un usuario (desayuno, cena...) en una fecha
 CREATE TABLE comidas(
