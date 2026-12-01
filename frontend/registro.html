@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear cuenta · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <main class="acceso">
+    <section class="acceso-portada">
+      <img src="/img/logo-blanco.svg" alt="">
+      <h1>MacroDía</h1>
+      <p>Apunta lo que comes y mira cuánto te falta para tu objetivo.</p>
+    </section>
+
+    <section class="acceso-formulario">
+      <h2>Crea tu cuenta</h2>
+      <p class="subtitulo">Después te haremos 6 preguntas para calcular tus objetivos.</p>
+
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="email" required autofocus>
+        </div>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" autocomplete="username" required minlength="3" maxlength="30">
+        </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña (mínimo 8 caracteres)</label>
+          <input id="contrasena" type="password" autocomplete="new-password" required minlength="8">
+        </div>
+        <div class="campo">
+          <label for="repetir">Repite la contraseña</label>
+          <input id="repetir" type="password" autocomplete="new-password" required>
+        </div>
+        <p class="mensaje" id="mensaje" role="alert"></p>
+        <button class="boton" type="submit" id="boton">Crear cuenta</button>
+      </form>
+
+      <p class="aviso">Al crear la cuenta aceptas la <a href="/privacidad.html">política de privacidad</a>.</p>
+      <p class="pie">¿Ya tienes cuenta? <a href="/login.html">Inicia sesión</a></p>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/registro.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <main class="acceso">
+    <!-- Mitad izquierda: la marca -->
+    <section class="acceso-portada">
+      <img src="/img/logo-blanco.svg" alt="">
+      <h1>MacroDía</h1>
+      <p>Lo que comes cada día, en calorías y macros.</p>
+    </section>
+
+    <!-- Mitad derecha: el formulario -->
+    <section class="acceso-formulario">
+      <h2>Inicia sesión</h2>
+      <p class="subtitulo">Te quedarás dentro 30 días aunque cierres la app.</p>
+
+      <form id="formulario" novalidate>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" name="usuario" autocomplete="username" required autofocus>
+        </div>
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="mensaje" id="mensaje" role="alert"></p>
+        <button class="boton" type="submit" id="boton">Entrar</button>
+      </form>
+
+      <button class="enlace pie" type="button" id="olvide">¿Has olvidado tu contraseña?</button>
+      <p class="aviso oculto" id="aviso-olvide">Pronto podrás recuperarla con un email a tu correo.</p>
+
+      <p class="pie">¿Todavía no tienes cuenta? <a href="/registro.html">Crear cuenta</a></p>
+    </section>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/login.js"></script>
+</body>
+</html>

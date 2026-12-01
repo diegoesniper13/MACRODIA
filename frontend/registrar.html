@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registrar comida · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-pagina="registrar">
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="cabecera">
+        <div>
+          <h1>Registrar comida</h1>
+          <p>Busca lo que has comido y pon los gramos, o elige uno de tus platos.</p>
+        </div>
+      </header>
+
+      <section class="bloque">
+        <!-- Cuándo y qué comida es -->
+        <div class="fila">
+          <div class="campo">
+            <label for="fecha">Día</label>
+            <input id="fecha" type="date">
+          </div>
+          <div class="campo">
+            <label for="tipo">Comida</label>
+            <select id="tipo">
+              <option value="desayuno">Desayuno</option>
+              <option value="almuerzo">Almuerzo</option>
+              <option value="comida">Comida</option>
+              <option value="merienda">Merienda</option>
+              <option value="cena">Cena</option>
+              <option value="picoteo">Picoteo</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <!-- Dos formas de registrar -->
+        <div class="interruptor" role="group" aria-label="Cómo quieres registrar la comida">
+          <button type="button" id="modo-ingredientes" aria-pressed="true">Con ingredientes</button>
+          <button type="button" id="modo-plato" aria-pressed="false">Con un plato guardado</button>
+        </div>
+
+        <!-- Forma 1: ingredientes sueltos -->
+        <div id="panel-ingredientes">
+          <div class="fila">
+            <div class="campo buscador">
+              <label for="buscar">Ingrediente</label>
+              <input id="buscar" autocomplete="off" placeholder="Empieza a escribir: pollo, arroz, huevo…">
+              <ul class="resultados" id="resultados"></ul>
+            </div>
+            <div class="campo estrecho">
+              <label for="gramos">Gramos</label>
+              <input id="gramos" type="number" inputmode="decimal" min="1" max="10000" placeholder="100">
+            </div>
+            <button class="boton boton-secundario" type="button" id="anadir">Añadir</button>
+          </div>
+          <ul class="anadidos" id="anadidos"></ul>
+          <div class="acciones-formulario">
+            <button class="boton" type="button" id="guardar-ingredientes">Guardar comida</button>
+            <p class="mensaje" id="mensaje-ingredientes" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- Forma 2: un plato guardado, con el peso que te has comido -->
+        <div id="panel-plato" class="oculto">
+          <div id="sin-platos" class="vacio oculto">
+            <p>Aún no tienes platos guardados. Crea uno en Mis platos y aquí solo tendrás que poner cuánto has comido.</p>
+            <a class="boton" href="/platos.html">Crear un plato</a>
+          </div>
+          <div id="con-platos">
+            <div class="fila">
+              <div class="campo">
+                <label for="plato">Plato</label>
+                <select id="plato"></select>
+              </div>
+              <div class="campo estrecho">
+                <label for="gramos-plato">Gramos</label>
+                <input id="gramos-plato" type="number" inputmode="decimal" min="1" max="10000" placeholder="150">
+              </div>
+            </div>
+            <div class="acciones-formulario">
+              <button class="boton" type="button" id="guardar-plato">Guardar comida</button>
+              <p class="mensaje" id="mensaje-plato" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lo que tenía la comida recién guardada -->
+        <div class="resumen numero oculto" id="resumen"></div>
+      </section>
+
+      <!-- Comidas ya registradas ese día, con su botón de borrar -->
+      <section class="bloque">
+        <h2 id="titulo-dia">Comidas del día</h2>
+        <div class="lista-comidas" id="lista-comidas"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/buscador.js"></script>
+  <script src="/js/comidas-dia.js"></script>
+  <script src="/js/registrar.js"></script>
+</body>
+</html>

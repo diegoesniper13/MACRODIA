@@ -21,6 +21,7 @@ from werkzeug.wrappers import Response as RespuestaWerkzeug
 # para que se vea a simple vista de qué archivo viene cada función.
 import bd                                        # todo lo que habla con la base de datos
 import comidas                                   # cálculos de macros (macros_ingrediente, macros_totales)
+import objetivos                                 # cálculo de los objetivos diarios (calcular_objetivo)
 import seguridad                                 # protecciones: CSRF, cabeceras, límites de intentos, log
 
 
@@ -36,8 +37,14 @@ RUTA_ENV: str = os.path.join(CARPETA, ".env")
 # Carga las variables del .env (tiene que ir antes de leerlas con os.environ)
 load_dotenv(RUTA_ENV)
 
-# Crea la aplicación de Flask
-app: Flask = Flask(__name__)
+# Carpeta del frontend (MACRODIA/frontend): sube a MACRODIA con ".." y entra en frontend
+CARPETA_FRONTEND: str = os.path.join(CARPETA, "..", "frontend")
+
+# Crea la aplicación de Flask.
+# static_folder: Flask sirve también las páginas, el CSS y el JS del frontend.
+# static_url_path="": se sirven sin prefijo (frontend/login.html queda en /login.html).
+# Así la página y la API están en el mismo sitio y la cookie de sesión funciona sin CORS.
+app: Flask = Flask(__name__, static_folder=CARPETA_FRONTEND, static_url_path="")
 
 # La clave secreta sirve para firmar la cookie de sesión. Sin ella, cualquiera podría falsificarla.
 # Se lee del .env, que no se sube a Git. Si falta, el servidor no arranca (a propósito).
@@ -114,6 +121,16 @@ def error_interno(error: Exception) -> tuple[Response, int]:
     """Error inesperado: al usuario no le enseñamos detalles (podrían dar pistas a un atacante);
     los detalles quedan en la terminal."""
     return jsonify({"error": "Error interno del servidor"}), 500
+
+
+# ---------------------------------------------------------------
+# PÁGINA DE INICIO
+# ---------------------------------------------------------------
+@app.route("/")
+def inicio() -> Response:
+    """Al abrir la app (http://127.0.0.1:5000/) se muestra frontend/index.html,
+    que decide si llevarte al login, al cuestionario o a la pantalla principal."""
+    return app.send_static_file("index.html")
 
 
 # ---------------------------------------------------------------
@@ -625,6 +642,129 @@ def buscar_ingredientes() -> tuple[Response, int]:
 
     # 200: todo bien (si no encuentra nada, devuelve la lista vacía)
     return jsonify({"ingredientes": resultados}), 200
+
+
+# ---------------------------------------------------------------
+# USUARIO Y OBJETIVOS DIARIOS
+# ---------------------------------------------------------------
+@app.route("/usuario", methods=["GET"])
+def ver_usuario() -> tuple[Response, int]:
+    """Devuelve los datos del usuario que ha iniciado sesión: nombre, email,
+    datos del cuestionario y objetivos diarios. También dice si ya hizo el cuestionario.
+    El frontend la usa al abrir cada página para saber si hay sesión."""
+    # 1. Comprueba que hay sesión
+    usuario_id: int | None = session.get("usuario_id")
+    if usuario_id is None:
+        # 401: no ha iniciado sesión
+        return jsonify({"error": "inicia sesion antes"}), 401
+
+    # 2. Busca sus datos en la base de datos
+    usuario: dict | None = bd.obtener_usuario(usuario_id)
+    if usuario is None:
+        # El usuario de la sesión ya no existe: se cierra la sesión
+        session.clear()
+        return jsonify({"error": "inicia sesion antes"}), 401
+
+    # Si todavía no tiene peso guardado, es que no ha hecho el cuestionario
+    usuario["cuestionario_hecho"] = usuario["peso"] is not None
+
+    # 200: todo bien
+    return jsonify(usuario), 200
+
+
+@app.route("/objetivos", methods=["POST"])
+def calcular_objetivos() -> tuple[Response, int]:
+    """Guarda los datos del cuestionario y calcula los objetivos diarios con ellos.
+    Recibe un JSON como este:
+    {"peso": 70, "altura": 175, "edad": 25, "sexo": "hombre",
+     "actividad": "moderado", "objetivo": "mantener"}
+    Devuelve los objetivos calculados (calorias, proteinas, carbohidratos y grasas)."""
+    # 1. Comprueba que hay sesión
+    usuario_id: int | None = session.get("usuario_id")
+    if usuario_id is None:
+        # 401: no ha iniciado sesión
+        return jsonify({"error": "inicia sesion antes"}), 401
+
+    # 2. Lee el JSON de la petición
+    datos: dict | None = request.get_json(silent=True)
+    if datos is None:
+        # 400: no ha llegado ningún JSON
+        return jsonify({"error": "faltan datos"}), 400
+
+    # Saca los 6 datos; si falta alguno, responde con error
+    try:
+        peso: float = datos["peso"]
+        altura: float = datos["altura"]
+        edad: int = datos["edad"]
+        sexo: str = datos["sexo"]
+        actividad: str = datos["actividad"]
+        objetivo: str = datos["objetivo"]
+    except (KeyError, TypeError):
+        # 400: falta algún dato
+        return jsonify({"error": "faltan datos"}), 400
+
+    # 3. Comprueba que cada dato tiene sentido (para no calcular con valores absurdos)
+    if not seguridad.es_numero(peso, 30, 300):
+        return jsonify({"error": "el peso debe estar entre 30 y 300 kg"}), 400
+    if not seguridad.es_numero(altura, 120, 230):
+        return jsonify({"error": "la altura debe estar entre 120 y 230 cm"}), 400
+    if not seguridad.es_entero(edad, 14, 100):
+        return jsonify({"error": "la edad debe estar entre 14 y 100 años"}), 400
+    if sexo not in seguridad.SEXOS:
+        return jsonify({"error": "sexo no válido"}), 400
+    if actividad not in seguridad.ACTIVIDADES:
+        return jsonify({"error": "nivel de actividad no válido"}), 400
+    if objetivo not in seguridad.OBJETIVOS:
+        return jsonify({"error": "objetivo no válido"}), 400
+
+    # 4. Calcula los objetivos con la fórmula de objetivos.py
+    resultado: dict = objetivos.calcular_objetivo(peso, altura, edad, sexo, actividad, objetivo)
+
+    # 5. Guarda los datos y los objetivos en la tabla usuarios
+    bd.guardar_datos_objetivos(usuario_id, peso, altura, edad, sexo, actividad, objetivo, resultado)
+
+    # 200: todo bien, devuelve los objetivos calculados
+    return jsonify({"objetivos": resultado}), 200
+
+
+@app.route("/objetivos/manual", methods=["POST"])
+def objetivos_manual() -> tuple[Response, int]:
+    """Guarda unos objetivos diarios escritos a mano (sin calcularlos). Recibe un JSON como este:
+    {"calorias": 2300, "proteinas": 150, "carbohidratos": 260, "grasas": 70}"""
+    # 1. Comprueba que hay sesión
+    usuario_id: int | None = session.get("usuario_id")
+    if usuario_id is None:
+        # 401: no ha iniciado sesión
+        return jsonify({"error": "inicia sesion antes"}), 401
+
+    # 2. Lee el JSON de la petición
+    datos: dict | None = request.get_json(silent=True)
+    if datos is None:
+        # 400: no ha llegado ningún JSON
+        return jsonify({"error": "faltan datos"}), 400
+
+    # Saca los 4 objetivos; si falta alguno, responde con error
+    try:
+        calorias: int = datos["calorias"]
+        proteinas: int = datos["proteinas"]
+        carbohidratos: int = datos["carbohidratos"]
+        grasas: int = datos["grasas"]
+    except (KeyError, TypeError):
+        # 400: falta algún dato
+        return jsonify({"error": "faltan datos"}), 400
+
+    # 3. Tienen que ser números enteros razonables
+    if not seguridad.es_entero(calorias, 800, 8000):
+        return jsonify({"error": "las calorías deben estar entre 800 y 8000"}), 400
+    for valor in (proteinas, carbohidratos, grasas):
+        if not seguridad.es_entero(valor, 0, 1000):
+            return jsonify({"error": "las macros deben estar entre 0 y 1000 g"}), 400
+
+    # 4. Guarda los objetivos
+    bd.guardar_objetivos_manual(usuario_id, calorias, proteinas, carbohidratos, grasas)
+
+    # 200: todo bien
+    return jsonify({"mensaje": "objetivos guardados"}), 200
 
 
 # ---------------------------------------------------------------

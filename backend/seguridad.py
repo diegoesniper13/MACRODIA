@@ -213,3 +213,21 @@ def son_gramos(valor: object) -> bool:
     """True si es un número (entero o decimal) mayor que 0 y razonable (hasta 10 kg)."""
     return (isinstance(valor, (int, float)) and not isinstance(valor, bool)
             and 0 < valor <= 10000)
+
+
+def es_numero(valor: object, minimo: float, maximo: float) -> bool:
+    """True si es un número (entero o decimal) entre minimo y maximo, ambos incluidos."""
+    return (isinstance(valor, (int, float)) and not isinstance(valor, bool)
+            and minimo <= valor <= maximo)
+
+
+def es_entero(valor: object, minimo: int, maximo: int) -> bool:
+    """True si es un número entero entre minimo y maximo, ambos incluidos."""
+    return (isinstance(valor, int) and not isinstance(valor, bool)
+            and minimo <= valor <= maximo)
+
+
+# Valores permitidos en el cuestionario (los mismos que entiende objetivos.calcular_objetivo)
+SEXOS: tuple[str, ...] = ("hombre", "mujer")
+ACTIVIDADES: tuple[str, ...] = ("sedentario", "ligero", "moderado", "alto")
+OBJETIVOS: tuple[str, ...] = ("bajar", "mantener", "subir")

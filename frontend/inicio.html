@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-pagina="inicio">
+  <div class="app">
+    <!-- Barra lateral: la dibuja menu.js -->
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="cabecera">
+        <div>
+          <h1 id="saludo">Tu día</h1>
+          <p id="subtitulo-dia"></p>
+        </div>
+        <!-- Para ver otros días -->
+        <div class="selector-dia">
+          <button class="boton-icono" type="button" id="dia-anterior" aria-label="Día anterior">‹</button>
+          <span class="dia" id="dia"></span>
+          <button class="boton-icono" type="button" id="dia-siguiente" aria-label="Día siguiente">›</button>
+        </div>
+      </header>
+
+      <!-- Calorías del día -->
+      <section class="bloque calorias">
+        <div class="calorias-cifras">
+          <div class="calorias-comidas numero"><span id="kcal-comidas">0</span><small id="kcal-objetivo">de 0 kcal</small></div>
+          <p class="calorias-restan" id="kcal-restan"></p>
+        </div>
+
+        <!-- La barra gorda con el muslito: su ancho lo pone inicio.js -->
+        <div class="barra-calorias" id="barra-calorias" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Calorías del día">
+          <div class="pista"><div class="relleno" id="relleno-calorias"></div></div>
+          <div class="muslito" id="muslito"><img src="/img/logo.svg" alt=""></div>
+        </div>
+        <div class="marcas"><span>0</span><span id="marca-final"></span></div>
+
+        <!-- Macros -->
+        <div class="macros">
+          <div class="macro proteinas">
+            <h3>Proteína</h3>
+            <p class="cifras numero"><strong id="proteinas-comidas">0</strong> de <span id="proteinas-objetivo">0</span> g</p>
+            <div class="barra-macro"><div id="barra-proteinas"></div></div>
+          </div>
+          <div class="macro carbohidratos">
+            <h3>Carbohidratos</h3>
+            <p class="cifras numero"><strong id="carbohidratos-comidas">0</strong> de <span id="carbohidratos-objetivo">0</span> g</p>
+            <div class="barra-macro"><div id="barra-carbohidratos"></div></div>
+          </div>
+          <div class="macro grasas">
+            <h3>Grasas</h3>
+            <p class="cifras numero"><strong id="grasas-comidas">0</strong> de <span id="grasas-objetivo">0</span> g</p>
+            <div class="barra-macro"><div id="barra-grasas"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comidas del día -->
+      <section class="bloque">
+        <h2>Lo que has comido</h2>
+        <div class="lista-comidas" id="lista-comidas"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/comidas-dia.js"></script>
+  <script src="/js/inicio.js"></script>
+</body>
+</html>

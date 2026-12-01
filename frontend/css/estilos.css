@@ -1,0 +1,384 @@
+/* ==================================================================
+   MacroDía · estilos de toda la app
+   Verde y blanco. La pieza llamativa es la barra de calorías del Inicio
+   (con el muslito que avanza); el resto es tranquilo y ordenado.
+   ================================================================== */
+
+/* ---------- 1. Colores, letras y medidas (variables) ---------- */
+:root {
+  /* Colores base */
+  --blanco: #FFFFFF;
+  --papel: #F4F9F5;        /* fondo de la zona de contenido: blanco con un toque de verde */
+  --brote: #D7EEDF;        /* verde muy claro: fondo de las barras y de lo seleccionado */
+  --hoja: #1E8A4C;         /* verde principal: botones, enlaces, barra de calorías */
+  --hoja-oscura: #176B3B;  /* verde al pasar el ratón por encima */
+  --bosque: #0F3D24;       /* verde muy oscuro: barra lateral */
+  --tinta: #13261A;        /* texto principal */
+  --gris: #5F7166;         /* texto secundario */
+  --linea: #DCE8E0;        /* bordes y separadores */
+  --error: #B8400F;        /* mensajes de error */
+
+  /* Un color por macro (se repiten en el Inicio, Registrar y Ajustes) */
+  --proteinas: #1E8A4C;
+  --carbohidratos: #8DBF2E;
+  --grasas: #E2A93B;
+
+  /* Letra: la del sistema (funciona sin internet). En Ubuntu será "Ubuntu" */
+  --letra: "Ubuntu", "Cantarell", "Noto Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Radios: grandes para lo que se pulsa, pequeños para lo que se escribe */
+  --radio-boton: 999px;
+  --radio-campo: 10px;
+  --radio-bloque: 18px;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+
+body {
+  font-family: var(--letra);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel);
+  min-width: 900px;        /* la app es de escritorio */
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 17px; font-weight: 700; }
+p { margin: 0; }
+
+a { color: var(--hoja); font-weight: 500; }
+a:hover { color: var(--hoja-oscura); }
+
+/* Los números siempre con el mismo ancho, para que no "bailen" al cambiar */
+.numero { font-variant-numeric: tabular-nums; }
+
+.oculto { display: none !important; }
+
+/* Foco visible con teclado */
+:focus-visible { outline: 3px solid var(--carbohidratos); outline-offset: 2px; }
+
+/* ---------- 3. Botones y campos ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-weight: 700; font-size: 15px;
+  padding: 12px 22px;
+  border: 2px solid var(--hoja);
+  border-radius: var(--radio-boton);
+  background: var(--hoja); color: var(--blanco);
+  cursor: pointer; text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+.boton:hover { background: var(--hoja-oscura); border-color: var(--hoja-oscura); color: var(--blanco); }
+.boton:disabled { opacity: .5; cursor: not-allowed; }
+
+.boton-secundario { background: transparent; color: var(--hoja); }
+.boton-secundario:hover { background: var(--brote); color: var(--hoja-oscura); }
+
+.boton-peligro { background: transparent; border-color: var(--error); color: var(--error); }
+.boton-peligro:hover { background: var(--error); border-color: var(--error); color: var(--blanco); }
+
+.boton-pequeno { padding: 6px 14px; font-size: 14px; }
+
+/* Botón que parece un enlace */
+.enlace {
+  font: inherit; font-weight: 500; color: var(--hoja);
+  background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline;
+}
+
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-size: 14px; font-weight: 700; color: var(--gris); }
+
+input, select {
+  font: inherit; color: var(--tinta);
+  padding: 11px 14px;
+  border: 1.5px solid var(--linea);
+  border-radius: var(--radio-campo);
+  background: var(--blanco);
+  width: 100%;
+}
+input:focus, select:focus { outline: none; border-color: var(--hoja); box-shadow: 0 0 0 3px var(--brote); }
+
+/* Mensajes debajo de los formularios */
+.mensaje { font-size: 14px; min-height: 21px; }
+.mensaje-error { color: var(--error); }
+.mensaje-ok { color: var(--hoja); font-weight: 500; }
+
+/* ---------- 4. Estructura de la app: barra lateral + contenido ---------- */
+.app { display: flex; min-height: 100vh; }
+
+.lateral {
+  position: sticky; top: 0;
+  width: 236px; height: 100vh; flex-shrink: 0;
+  display: flex; flex-direction: column;
+  padding: 28px 18px;
+  background: var(--bosque); color: var(--blanco);
+}
+
+.marca { display: flex; align-items: center; gap: 10px; padding: 0 10px 30px; color: var(--blanco); text-decoration: none; }
+.marca img { width: 38px; height: 38px; }
+.marca span { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.marca:hover { color: var(--blanco); }
+
+.navegacion { display: flex; flex-direction: column; gap: 4px; }
+.navegacion a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border-radius: 12px;
+  color: #CFE3D6; text-decoration: none; font-weight: 500;
+}
+.navegacion a svg { width: 20px; height: 20px; flex-shrink: 0; }
+.navegacion a:hover { background: rgba(255, 255, 255, .08); color: var(--blanco); }
+.navegacion a.activa { background: var(--blanco); color: var(--bosque); font-weight: 700; }
+
+.lateral-pie { margin-top: auto; padding: 16px 12px 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.lateral-pie .usuario { font-weight: 700; }
+.lateral-pie .enlace { color: #CFE3D6; font-size: 14px; }
+.lateral-pie .enlace:hover { color: var(--blanco); }
+
+.contenido { flex: 1; padding: 44px 56px 64px; max-width: 1040px; }
+
+.cabecera { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.cabecera p { color: var(--gris); margin-top: 6px; }
+
+/* Bloque blanco donde va cada parte de una página */
+.bloque {
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-bloque);
+  padding: 28px;
+}
+.bloque + .bloque { margin-top: 20px; }
+.bloque > h2 { margin-bottom: 18px; }
+
+/* ---------- 5. Login y registro: mitad verde, mitad formulario ---------- */
+.acceso { display: flex; min-height: 100vh; }
+
+.acceso-portada {
+  flex: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 64px;
+  background: var(--bosque); color: var(--blanco);
+}
+.acceso-portada img { width: 120px; height: 120px; margin-bottom: 28px; }
+.acceso-portada h1 { font-size: 56px; letter-spacing: -0.03em; }
+.acceso-portada p { font-size: 19px; color: #CFE3D6; margin-top: 12px; max-width: 26ch; }
+
+.acceso-formulario {
+  width: 480px; flex-shrink: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 64px 56px;
+  background: var(--blanco);
+}
+.acceso-formulario h2 { font-size: 28px; margin-bottom: 8px; }
+.acceso-formulario .subtitulo { color: var(--gris); margin-bottom: 28px; }
+.acceso-formulario form { display: flex; flex-direction: column; gap: 16px; }
+.acceso-formulario .boton { width: 100%; margin-top: 6px; }
+.acceso-formulario .pie { margin-top: 22px; color: var(--gris); font-size: 15px; }
+.acceso-formulario .aviso { margin-top: 10px; font-size: 14px; color: var(--gris); }
+
+/* ---------- 6. Cuestionario ---------- */
+.cuestionario { min-height: 100vh; display: flex; flex-direction: column; background: var(--blanco); }
+
+.cuestionario-arriba { display: flex; align-items: center; gap: 24px; padding: 24px 48px; }
+.cuestionario-arriba img { width: 34px; height: 34px; }
+.progreso-pasos { flex: 1; height: 8px; border-radius: 999px; background: var(--brote); overflow: hidden; }
+.progreso-pasos div { height: 100%; width: 0; background: var(--hoja); border-radius: 999px; transition: width .35s ease; }
+.cuestionario-arriba .paso-numero { color: var(--gris); font-size: 15px; min-width: 90px; text-align: right; }
+
+.cuestionario-centro { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 48px 48px; }
+.pregunta { width: 100%; max-width: 680px; }
+.pregunta h1 { font-size: 40px; margin-bottom: 10px; }
+.pregunta .explicacion { color: var(--gris); font-size: 18px; margin-bottom: 32px; max-width: 54ch; }
+
+/* Opciones grandes para elegir con un clic */
+.opciones { display: grid; gap: 14px; }
+.opciones-2 { grid-template-columns: repeat(2, 1fr); }
+.opciones-3 { grid-template-columns: repeat(3, 1fr); }
+.opciones-4 { grid-template-columns: repeat(2, 1fr); }
+
+.opcion {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  font: inherit; text-align: left; color: var(--tinta);
+  padding: 20px;
+  border: 2px solid var(--linea); border-radius: var(--radio-bloque);
+  background: var(--blanco); cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.opcion:hover { border-color: var(--hoja); }
+.opcion[aria-pressed="true"] { border-color: var(--hoja); background: var(--brote); }
+.opcion svg { width: 34px; height: 34px; color: var(--hoja); margin-bottom: 4px; }
+.opcion strong { font-size: 18px; }
+.opcion span { color: var(--gris); font-size: 14px; }
+
+/* Número grande con su unidad (edad, altura, peso) */
+.numero-grande { display: flex; align-items: baseline; gap: 12px; }
+.numero-grande input {
+  width: 220px; font-size: 56px; font-weight: 700; padding: 6px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.numero-grande span { font-size: 24px; color: var(--gris); font-weight: 700; }
+/* Quita las flechitas de subir/bajar del campo grande: aquí se escribe el número */
+.numero-grande input::-webkit-outer-spin-button,
+.numero-grande input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.numero-grande input { -moz-appearance: textfield; appearance: textfield; }
+
+.pregunta-botones { display: flex; gap: 12px; margin-top: 36px; align-items: center; }
+.pregunta-botones .mensaje { margin-left: 8px; }
+
+/* Resultado final del cuestionario */
+.resultado-kcal { font-size: 104px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--hoja); }
+.resultado-kcal small { font-size: 28px; letter-spacing: 0; color: var(--gris); margin-left: 8px; }
+.resultado-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+.resultado-macros div { padding: 18px 20px; border-radius: var(--radio-bloque); background: var(--papel); border-left: 6px solid; }
+.resultado-macros strong { display: block; font-size: 30px; font-variant-numeric: tabular-nums; }
+.resultado-macros span { color: var(--gris); }
+.resultado-macros .proteinas { border-color: var(--proteinas); }
+.resultado-macros .carbohidratos { border-color: var(--carbohidratos); }
+.resultado-macros .grasas { border-color: var(--grasas); }
+.resultado-macros + .explicacion { margin-top: 24px; margin-bottom: 0; }
+
+/* ---------- 7. Inicio: la barra de calorías ---------- */
+.selector-dia { display: flex; align-items: center; gap: 6px; }
+.selector-dia .dia { min-width: 170px; text-align: center; font-weight: 700; }
+.boton-icono {
+  width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--linea); border-radius: 50%;
+  background: var(--blanco); color: var(--tinta); cursor: pointer; font: inherit; font-size: 18px;
+}
+.boton-icono:hover { border-color: var(--hoja); color: var(--hoja); }
+.boton-icono:disabled { opacity: .35; cursor: not-allowed; }
+
+.calorias { padding: 34px 34px 30px; }
+.calorias-cifras { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.calorias-comidas { font-size: 76px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.calorias-comidas small { font-size: 22px; color: var(--gris); letter-spacing: 0; margin-left: 6px; font-weight: 500; }
+.calorias-restan { font-size: 20px; color: var(--gris); text-align: right; }
+.calorias-restan strong { color: var(--tinta); }
+.calorias-restan.pasado strong { color: var(--error); }
+
+/* La barra gorda, con el muslito que avanza */
+.barra-calorias { position: relative; height: 34px; margin-top: 30px; }
+.barra-calorias .pista { position: absolute; inset: 0; border-radius: 999px; background: var(--brote); overflow: hidden; }
+.barra-calorias .relleno { height: 100%; width: 0; border-radius: 999px; background: var(--hoja); transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+.barra-calorias.pasado .relleno { background: var(--error); }
+.barra-calorias .muslito {
+  position: absolute; top: 50%; left: 0;
+  width: 48px; height: 48px; margin: -24px 0 0 -24px;
+  padding: 7px; border-radius: 50%;
+  background: var(--blanco); border: 3px solid var(--hoja);
+  transition: left .9s cubic-bezier(.2, .8, .2, 1);
+}
+.barra-calorias.pasado .muslito { border-color: var(--error); }
+.barra-calorias .muslito img { width: 100%; height: 100%; display: block; }
+
+.marcas { display: flex; justify-content: space-between; margin-top: 12px; color: var(--gris); font-size: 14px; }
+
+/* Macros debajo de la barra */
+.macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--linea); }
+.macro h3 { display: flex; align-items: center; gap: 8px; }
+.macro h3::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--color-macro); }
+.macro .cifras { margin: 6px 0 10px; color: var(--gris); }
+.macro .cifras strong { color: var(--tinta); font-size: 24px; }
+.barra-macro { height: 10px; border-radius: 999px; background: var(--brote); overflow: hidden; }
+.barra-macro div { height: 100%; width: 0; background: var(--color-macro); border-radius: 999px; transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+.macro.proteinas { --color-macro: var(--proteinas); }
+.macro.carbohidratos { --color-macro: var(--carbohidratos); }
+.macro.grasas { --color-macro: var(--grasas); }
+
+/* ---------- 8. Lista de comidas de un día ---------- */
+.lista-comidas { display: flex; flex-direction: column; }
+.comida { display: flex; align-items: center; gap: 20px; padding: 16px 0; border-top: 1px solid var(--linea); }
+.comida:first-child { border-top: none; padding-top: 0; }
+.comida-texto { flex: 1; min-width: 0; }
+.comida-tipo { font-weight: 700; text-transform: capitalize; }
+.comida-ingredientes { color: var(--gris); font-size: 14px; }
+.comida-kcal { text-align: right; white-space: nowrap; }
+.comida-kcal strong { font-size: 20px; }
+.comida-kcal span { display: block; color: var(--gris); font-size: 13px; }
+.comida-acciones { display: flex; gap: 8px; align-items: center; }
+
+.vacio { color: var(--gris); padding: 8px 0; }
+.vacio .boton { margin-top: 14px; }
+
+/* ---------- 9. Registrar comida y crear platos ---------- */
+.fila { display: flex; gap: 14px; align-items: flex-end; }
+.fila > .campo { flex: 1; }
+.fila > .campo.estrecho { flex: 0 0 140px; }
+
+/* Interruptor de dos opciones (ingredientes / plato guardado) */
+.interruptor { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--papel); border: 1px solid var(--linea); margin-bottom: 22px; }
+.interruptor button {
+  font: inherit; font-weight: 700; font-size: 15px;
+  padding: 9px 18px; border: none; border-radius: 999px;
+  background: transparent; color: var(--gris); cursor: pointer;
+}
+.interruptor button[aria-pressed="true"] { background: var(--blanco); color: var(--hoja); box-shadow: 0 1px 3px rgba(15, 61, 36, .15); }
+
+/* Buscador de ingredientes con su lista de resultados */
+.buscador { position: relative; }
+.resultados {
+  position: absolute; z-index: 10; top: calc(100% + 6px); left: 0; right: 0;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(15, 61, 36, .14);
+  max-height: 320px; overflow-y: auto;
+}
+.resultados button {
+  width: 100%; text-align: left; font: inherit; color: var(--tinta);
+  padding: 9px 12px; border: none; border-radius: 9px; background: none; cursor: pointer;
+}
+.resultados button:hover, .resultados button.elegido { background: var(--brote); }
+.resultados .sin-resultados { padding: 9px 12px; color: var(--gris); }
+
+/* Ingredientes añadidos a la comida o al plato que se está montando */
+.anadidos { list-style: none; margin: 20px 0 0; padding: 0; }
+.anadidos li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--linea); }
+.anadidos li span:first-child { flex: 1; }
+.anadidos li .gramos { color: var(--gris); }
+.quitar {
+  width: 30px; height: 30px; border-radius: 50%; border: none; cursor: pointer;
+  background: var(--papel); color: var(--gris); font-size: 18px; line-height: 1;
+}
+.quitar:hover { background: var(--error); color: var(--blanco); }
+
+.acciones-formulario { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
+
+/* Resumen de macros que aparece después de guardar */
+.resumen { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; padding: 14px 18px; border-radius: 12px; background: var(--papel); }
+.resumen strong { font-variant-numeric: tabular-nums; }
+
+.lista-platos { list-style: none; margin: 0; padding: 0; }
+.lista-platos li { padding: 12px 0; border-top: 1px solid var(--linea); font-weight: 500; }
+.lista-platos li:first-child { border-top: none; padding-top: 0; }
+
+.dos-columnas { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+.dos-columnas .bloque + .bloque { margin-top: 0; }
+
+/* ---------- 10. Ajustes ---------- */
+.rejilla-campos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rejilla-campos.cuatro { grid-template-columns: repeat(4, 1fr); }
+.ajuste { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 0; border-top: 1px solid var(--linea); }
+.ajuste:first-of-type { border-top: none; padding-top: 0; }
+.ajuste p { color: var(--gris); font-size: 14px; margin-top: 2px; }
+
+/* ---------- 11. Página de texto (privacidad) ---------- */
+.texto { max-width: 70ch; }
+.texto h2 { margin: 32px 0 10px; }
+.texto p, .texto li { color: #2C3E32; line-height: 1.65; }
+.texto p + p { margin-top: 12px; }
+.volver { display: inline-block; margin-bottom: 24px; }
+
+/* ---------- 12. Pantalla de carga (index) ---------- */
+.cargando { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bosque); }
+.cargando img { width: 84px; height: 84px; animation: latido 1.2s ease-in-out infinite; }
+@keyframes latido { 50% { transform: scale(.9); opacity: .7; } }
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

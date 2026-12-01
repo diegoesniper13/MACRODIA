@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ajustes · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-pagina="ajustes">
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="cabecera">
+        <div>
+          <h1>Ajustes</h1>
+        </div>
+      </header>
+
+      <!-- Datos del cuestionario: al guardarlos se recalculan los objetivos -->
+      <section class="bloque">
+        <h2>Tus datos</h2>
+        <div class="rejilla-campos">
+          <div class="campo">
+            <label for="peso">Peso (kg)</label>
+            <input id="peso" type="number" inputmode="decimal" min="30" max="300" step="0.1">
+          </div>
+          <div class="campo">
+            <label for="altura">Altura (cm)</label>
+            <input id="altura" type="number" inputmode="numeric" min="120" max="230" step="1">
+          </div>
+          <div class="campo">
+            <label for="edad">Edad</label>
+            <input id="edad" type="number" inputmode="numeric" min="14" max="100" step="1">
+          </div>
+          <div class="campo">
+            <label for="sexo">Sexo</label>
+            <select id="sexo">
+              <option value="hombre">Hombre</option>
+              <option value="mujer">Mujer</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="actividad">Actividad</label>
+            <select id="actividad">
+              <option value="sedentario">Poca</option>
+              <option value="ligero">Algo</option>
+              <option value="moderado">Bastante</option>
+              <option value="alto">Mucha</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="objetivo">Objetivo</label>
+            <select id="objetivo">
+              <option value="bajar">Bajar de peso</option>
+              <option value="mantener">Mantenerme</option>
+              <option value="subir">Subir de peso</option>
+            </select>
+          </div>
+        </div>
+        <div class="acciones-formulario">
+          <button class="boton" type="button" id="guardar-datos">Recalcular mis objetivos</button>
+          <p class="mensaje" id="mensaje-datos" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- Objetivos diarios: se pueden ajustar a mano -->
+      <section class="bloque">
+        <h2>Objetivos diarios</h2>
+        <div class="rejilla-campos cuatro">
+          <div class="campo">
+            <label for="calorias">Calorías (kcal)</label>
+            <input id="calorias" type="number" inputmode="numeric" min="800" max="8000" step="1">
+          </div>
+          <div class="campo">
+            <label for="proteinas">Proteína (g)</label>
+            <input id="proteinas" type="number" inputmode="numeric" min="0" max="1000" step="1">
+          </div>
+          <div class="campo">
+            <label for="carbohidratos">Carbohidratos (g)</label>
+            <input id="carbohidratos" type="number" inputmode="numeric" min="0" max="1000" step="1">
+          </div>
+          <div class="campo">
+            <label for="grasas">Grasas (g)</label>
+            <input id="grasas" type="number" inputmode="numeric" min="0" max="1000" step="1">
+          </div>
+        </div>
+        <div class="acciones-formulario">
+          <button class="boton" type="button" id="guardar-objetivos">Guardar objetivos</button>
+          <p class="mensaje" id="mensaje-objetivos" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- Cuenta -->
+      <section class="bloque">
+        <h2>Cuenta</h2>
+        <div class="ajuste">
+          <div>
+            <h3 id="cuenta-usuario"></h3>
+            <p id="cuenta-email"></p>
+          </div>
+        </div>
+        <div class="ajuste">
+          <div>
+            <h3>Contraseña</h3>
+            <p id="aviso-contrasena">Te enviaremos un email para que puedas cambiarla.</p>
+          </div>
+          <button class="boton boton-secundario" type="button" id="cambiar-contrasena">Cambiar contraseña</button>
+        </div>
+        <div class="ajuste">
+          <div>
+            <h3>Privacidad</h3>
+            <p>Qué datos guarda MacroDía y para qué.</p>
+          </div>
+          <a class="boton boton-secundario" href="/privacidad.html">Ver política de privacidad</a>
+        </div>
+        <div class="ajuste">
+          <div>
+            <h3>Cerrar sesión</h3>
+            <p>Tendrás que volver a escribir tu usuario y contraseña para entrar.</p>
+          </div>
+          <button class="boton boton-peligro" type="button" id="salir">Cerrar sesión</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/ajustes.js"></script>
+</body>
+</html>

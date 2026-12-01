@@ -355,6 +355,82 @@ def obtener_platos(usuario_id: int) -> list[dict]:
     
 
 
+def obtener_usuario(usuario_id: int) -> dict | None:
+    """Devuelve los datos de un usuario (sin la contraseña): su nombre, su email,
+    los datos del cuestionario (peso, altura, edad, sexo, actividad, objetivo)
+    y sus objetivos diarios. Devuelve None si el usuario no existe."""
+    conexion: sqlite3.Connection = conectar()
+
+    # Busca al usuario por su id; nunca se pide la columna hash_contrasena
+    fila: sqlite3.Row | None = conexion.execute(
+        """
+        SELECT nombre_usuario, email, peso, altura, edad, sexo, actividad, objetivo,
+               objetivo_calorias, objetivo_proteinas, objetivo_carbohidratos, objetivo_grasas
+        FROM usuarios
+        WHERE id = ?
+        """,
+        (usuario_id,)
+    ).fetchone()
+
+    # Ya tenemos los datos, así que cerramos la conexión
+    conexion.close()
+
+    # Si fetchone() devuelve None, ese usuario no existe
+    if fila is None:
+        return None
+    return dict(fila)
+
+
+def guardar_datos_objetivos(usuario_id: int, peso: float, altura: float, edad: int,
+                            sexo: str, actividad: str, objetivo: str,
+                            objetivos: dict) -> None:
+    """Guarda los datos del cuestionario de un usuario y sus objetivos calculados.
+    objetivos: el diccionario que devuelve objetivos.calcular_objetivo
+    (con calorias, proteinas, carbohidratos y grasas)."""
+    conexion: sqlite3.Connection = conectar()
+
+    # UPDATE cambia las columnas de una fila que ya existe (la del usuario).
+    # Sin el WHERE se cambiarían TODOS los usuarios
+    conexion.execute(
+        """
+        UPDATE usuarios
+        SET peso = ?, altura = ?, edad = ?, sexo = ?, actividad = ?, objetivo = ?,
+            objetivo_calorias = ?, objetivo_proteinas = ?,
+            objetivo_carbohidratos = ?, objetivo_grasas = ?
+        WHERE id = ?
+        """,
+        (peso, altura, edad, sexo, actividad, objetivo,
+         objetivos["calorias"], objetivos["proteinas"],
+         objetivos["carbohidratos"], objetivos["grasas"],
+         usuario_id)
+    )
+
+    # Guarda el cambio y cierra
+    conexion.commit()
+    conexion.close()
+
+
+def guardar_objetivos_manual(usuario_id: int, calorias: int, proteinas: int,
+                             carbohidratos: int, grasas: int) -> None:
+    """Guarda unos objetivos diarios escritos a mano por el usuario (sin calcularlos)."""
+    conexion: sqlite3.Connection = conectar()
+
+    # Cambia solo las 4 columnas de los objetivos de ese usuario
+    conexion.execute(
+        """
+        UPDATE usuarios
+        SET objetivo_calorias = ?, objetivo_proteinas = ?,
+            objetivo_carbohidratos = ?, objetivo_grasas = ?
+        WHERE id = ?
+        """,
+        (calorias, proteinas, carbohidratos, grasas, usuario_id)
+    )
+
+    # Guarda el cambio y cierra
+    conexion.commit()
+    conexion.close()
+
+
 def crear_usuario(email: str, usuario: str, contrasena: str) -> bool:
     """Crea un usuario nuevo con la contraseña cifrada.
     Devuelve True si se crea y False si el email o el nombre de usuario ya existen.

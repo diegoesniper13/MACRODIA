@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tus objetivos · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <main class="cuestionario">
+    <!-- Arriba: logo, barra de progreso y "Paso X de 6" -->
+    <header class="cuestionario-arriba">
+      <img src="/img/logo.svg" alt="MacroDía">
+      <div class="progreso-pasos" aria-hidden="true"><div id="progreso"></div></div>
+      <span class="paso-numero" id="paso-numero"></span>
+    </header>
+
+    <div class="cuestionario-centro">
+      <!-- Cada <section class="pregunta"> es una pantalla; cuestionario.js enseña una cada vez -->
+
+      <!-- Bienvenida -->
+      <section class="pregunta" data-paso="0">
+        <h1>Vamos a calcular lo que necesitas comer cada día</h1>
+        <p class="explicacion">Son 6 preguntas rápidas. Con ellas sacamos tus calorías y cuánta proteína, carbohidratos y grasa te tocan. Podrás cambiarlo cuando quieras en Ajustes.</p>
+        <div class="pregunta-botones">
+          <button class="boton" type="button" data-accion="siguiente">Empezar</button>
+        </div>
+      </section>
+
+      <!-- 1. Sexo -->
+      <section class="pregunta oculto" data-paso="1">
+        <h1>¿Cuál es tu sexo?</h1>
+        <p class="explicacion">La fórmula cambia un poco: el cuerpo de un hombre y el de una mujer gastan distinto en reposo.</p>
+        <div class="opciones opciones-2" data-dato="sexo">
+          <button class="opcion" type="button" data-valor="hombre" aria-pressed="false"><strong>Hombre</strong></button>
+          <button class="opcion" type="button" data-valor="mujer" aria-pressed="false"><strong>Mujer</strong></button>
+        </div>
+        <div class="pregunta-botones">
+          <button class="boton boton-secundario" type="button" data-accion="atras">Atrás</button>
+        </div>
+      </section>
+
+      <!-- 2. Edad -->
+      <section class="pregunta oculto" data-paso="2">
+        <h1>¿Cuántos años tienes?</h1>
+        <p class="explicacion">Con los años, el cuerpo gasta un poco menos.</p>
+        <div class="numero-grande">
+          <input id="edad" type="number" inputmode="numeric" min="14" max="100" step="1" placeholder="25" aria-label="Edad en años">
+          <span>años</span>
+        </div>
+        <div class="pregunta-botones">
+          <button class="boton boton-secundario" type="button" data-accion="atras">Atrás</button>
+          <button class="boton" type="button" data-accion="siguiente">Siguiente</button>
+          <p class="mensaje" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- 3. Altura -->
+      <section class="pregunta oculto" data-paso="3">
+        <h1>¿Cuánto mides?</h1>
+        <p class="explicacion">En centímetros: si mides 1,75 m, escribe 175.</p>
+        <div class="numero-grande">
+          <input id="altura" type="number" inputmode="numeric" min="120" max="230" step="1" placeholder="175" aria-label="Altura en centímetros">
+          <span>cm</span>
+        </div>
+        <div class="pregunta-botones">
+          <button class="boton boton-secundario" type="button" data-accion="atras">Atrás</button>
+          <button class="boton" type="button" data-accion="siguiente">Siguiente</button>
+          <p class="mensaje" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- 4. Peso -->
+      <section class="pregunta oculto" data-paso="4">
+        <h1>¿Cuánto pesas?</h1>
+        <p class="explicacion">En kilos. Puedes usar decimales, por ejemplo 72,5.</p>
+        <div class="numero-grande">
+          <input id="peso" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="70" aria-label="Peso en kilos">
+          <span>kg</span>
+        </div>
+        <div class="pregunta-botones">
+          <button class="boton boton-secundario" type="button" data-accion="atras">Atrás</button>
+          <button class="boton" type="button" data-accion="siguiente">Siguiente</button>
+          <p class="mensaje" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- 5. Actividad -->
+      <section class="pregunta oculto" data-paso="5">
+        <h1>¿Cuánto te mueves en un día normal?</h1>
+        <p class="explicacion">Cuenta el trabajo o los estudios y el deporte que haces.</p>
+        <div class="opciones opciones-4" data-dato="actividad">
+          <button class="opcion" type="button" data-valor="sedentario" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4H3z"/><path d="M5 17v2M19 17v2"/></svg>
+            <strong>Poco</strong><span>Paso casi todo el día sentado y no hago deporte.</span>
+          </button>
+          <button class="opcion" type="button" data-valor="ligero" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M11 21l2-6-3-3 1-5 3 3h3"/><path d="M8 13l-2 3"/></svg>
+            <strong>Algo</strong><span>Camino a menudo o hago deporte 1 o 2 días a la semana.</span>
+          </button>
+          <button class="opcion" type="button" data-valor="moderado" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M6 21l3-6 3 2 1-6-4 1-2 3"/><path d="M13 11l3 3h4"/></svg>
+            <strong>Bastante</strong><span>Hago deporte 3 a 5 días a la semana.</span>
+          </button>
+          <button class="opcion" type="button" data-valor="alto" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg>
+            <strong>Mucho</strong><span>Entreno casi todos los días o tengo un trabajo físico.</span>
+          </button>
+        </div>
+        <div class="pregunta-botones">
+          <button class="boton boton-secundario" type="button" data-accion="atras">Atrás</button>
+        </div>
+      </section>
+
+      <!-- 6. Objetivo -->
+      <section class="pregunta oculto" data-paso="6">
+        <h1>¿Qué quieres conseguir?</h1>
+        <p class="explicacion">Para bajar comerás un poco menos de lo que gastas; para subir, un poco más.</p>
+        <div class="opciones opciones-3" data-dato="objetivo">
+          <button class="opcion" type="button" data-valor="bajar" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <strong>Bajar de peso</strong><span>Un 15 % menos de calorías.</span>
+          </button>
+          <button class="opcion" type="button" data-valor="mantener" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 9h14M5 15h14"/></svg>
+            <strong>Mantenerme</strong><span>Las calorías que gastas.</span>
+          </button>
+          <button class="opcion" type="button" data-valor="subir" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            <strong>Subir de peso</strong><span>Un 10 % más de calorías.</span>
+          </button>
+        </div>
+        <div class="pregunta-botones">
+          <button class="boton boton-secundario" type="button" data-accion="atras">Atrás</button>
+          <p class="mensaje" role="alert"></p>
+        </div>
+      </section>
+
+      <!-- Resultado -->
+      <section class="pregunta oculto" data-paso="7">
+        <p class="explicacion">Tu objetivo para cada día</p>
+        <div class="resultado-kcal numero"><span id="resultado-kcal">0</span><small>kcal</small></div>
+        <div class="resultado-macros">
+          <div class="proteinas"><strong id="resultado-proteinas">0 g</strong><span>de proteína</span></div>
+          <div class="carbohidratos"><strong id="resultado-carbohidratos">0 g</strong><span>de carbohidratos</span></div>
+          <div class="grasas"><strong id="resultado-grasas">0 g</strong><span>de grasa</span></div>
+        </div>
+        <p class="explicacion">Es una estimación: si en unas semanas no ves cambios, ajústala en Ajustes.</p>
+        <div class="pregunta-botones">
+          <a class="boton" href="/inicio.html">Ir a mi día</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/cuestionario.js"></script>
+</body>
+</html>

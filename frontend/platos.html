@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis platos · MacroDía</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body data-pagina="platos">
+  <div class="app">
+    <aside class="lateral" id="lateral"></aside>
+
+    <main class="contenido">
+      <header class="cabecera">
+        <div>
+          <h1>Mis platos</h1>
+          <p>Guarda lo que comes a menudo con sus gramos de siempre. Al registrarlo solo pondrás cuánto te has comido.</p>
+        </div>
+      </header>
+
+      <div class="dos-columnas">
+        <!-- Crear un plato nuevo -->
+        <section class="bloque">
+          <h2>Nuevo plato</h2>
+          <div class="campo">
+            <label for="nombre">Nombre del plato</label>
+            <input id="nombre" maxlength="60" placeholder="Burrito de carne">
+          </div>
+
+          <div class="fila">
+            <div class="campo buscador">
+              <label for="buscar">Ingrediente</label>
+              <input id="buscar" autocomplete="off" placeholder="Tortilla, carne picada…">
+              <ul class="resultados" id="resultados"></ul>
+            </div>
+            <div class="campo estrecho">
+              <label for="gramos">Gramos</label>
+              <input id="gramos" type="number" inputmode="decimal" min="1" max="10000" placeholder="30">
+            </div>
+            <button class="boton boton-secundario" type="button" id="anadir">Añadir</button>
+          </div>
+
+          <ul class="anadidos" id="anadidos"></ul>
+          <p class="mensaje numero" id="peso-total"></p>
+
+          <div class="acciones-formulario">
+            <button class="boton" type="button" id="guardar">Guardar plato</button>
+            <p class="mensaje" id="mensaje" role="alert"></p>
+          </div>
+          <div class="resumen numero oculto" id="resumen"></div>
+        </section>
+
+        <!-- Platos que ya tienes -->
+        <section class="bloque">
+          <h2>Tus platos</h2>
+          <ul class="lista-platos" id="lista-platos"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/menu.js"></script>
+  <script src="/js/buscador.js"></script>
+  <script src="/js/platos.js"></script>
+</body>
+</html>
