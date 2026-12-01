@@ -177,6 +177,37 @@ def crear_comida() -> tuple[Response, int]:
                     "totales": macros_totales}), 201
 
 
+@app.route("/eliminar_comida", methods=["POST"])
+def eliminar_comida() -> tuple[Response, int]:
+    """Borra una comida del usuario que ha iniciado sesión (y todos sus ingredientes).
+    Recibe un JSON con el id de la comida, por ejemplo: {"comida_id": 2}"""
+    # 1. Comprueba que hay sesión: el usuario siempre sale de la sesión, nunca del JSON
+    usuario_id: int | None = session.get("usuario_id")
+    if usuario_id is None:
+        # 401: no ha iniciado sesión
+        return jsonify({"error": "inicia sesion antes"}), 401
+
+    # 2. Lee el JSON de la petición
+    datos: dict | None = request.get_json(silent=True)
+    if datos is None:
+        # 400: no ha llegado ningún JSON
+        return jsonify({"error": "faltan datos"}), 400
+
+    # Saca el id de la comida; si no viene, responde con error
+    try:
+        comida_id: int = datos["comida_id"]
+    except (KeyError, TypeError):
+        # 400: falta el id de la comida
+        return jsonify({"error": "faltan datos"}), 400
+
+    # 3. Intenta borrarla: devuelve False si no existe o es de otro usuario
+    if not bd.borrar_comida(comida_id, usuario_id):
+        # 404: no existe (no decimos si es de otro usuario, por seguridad)
+        return jsonify({"error": "no existe la comida"}), 404
+
+    # 200: borrada correctamente
+    return jsonify({"mensaje": "comida borrada"}), 200
+
 
 @app.route("/platos", methods=["POST"])
 def crear_plato() -> tuple[Response, int]:
@@ -377,6 +408,9 @@ def ver_comidas_dia() -> tuple[Response, int]:
     return jsonify({"fecha": fecha,
                     "comidas": resultado,
                     "total_dia": total_dia}), 200
+
+
+
 
 
 # Arranca el servidor solo si ejecutas este archivo con python3 app.py

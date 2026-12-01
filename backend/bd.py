@@ -87,6 +87,41 @@ def buscar_ingrediente(nombre: str) -> dict | None:
     return dict(fila)
 
 
+def buscar_ingredientes(texto: str) -> list[dict]:
+    """Busca ingredientes cuyo nombre contenga el texto (para el buscador del frontend).
+
+    texto: lo que ha escrito el usuario, por ejemplo "po".
+
+    Devuelve una lista de hasta 10 diccionarios con el id y el nombre de cada ingrediente.
+    Primero salen los que empiezan por ese texto (pollo entero, pomelo...)
+    y después los que lo contienen en medio (pechuga de pollo...)."""
+    conexion: sqlite3.Connection = conectar()
+
+    # LIKE busca texto parecido; % significa "cualquier cosa"
+    # "%po%" -> nombres que contienen "po" en cualquier sitio
+    # "po%"  -> nombres que empiezan por "po" (se usa para ordenarlos primero)
+    contiene: str = "%" + texto + "%"
+    empieza: str = texto + "%"
+
+    filas: list[sqlite3.Row] = conexion.execute(
+        """
+        SELECT id, nombre
+        FROM ingredientes
+        WHERE nombre LIKE ?
+        -- CASE: los que empiezan por el texto valen 0 y el resto 1, así salen primero
+        ORDER BY CASE WHEN nombre LIKE ? THEN 0 ELSE 1 END, nombre
+        LIMIT 10
+        """,
+        (contiene, empieza)
+    ).fetchall()
+
+    # Ya tenemos los datos, así que cerramos la conexión
+    conexion.close()
+
+    # Convierte cada fila en un diccionario (si no encuentra nada, queda una lista vacía)
+    return [dict(fila) for fila in filas]
+
+
 def crear_comida(usuario_id: int, fecha: str, tipo: str,
                  ingredientes: list[tuple[int, float]]) -> int | None:
     """Guarda una comida nueva con todos sus ingredientes.
