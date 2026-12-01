@@ -282,6 +282,29 @@ def crear_plato() -> tuple[Response, int]:
                     "totales": macros_totales}), 201
 
 
+@app.route("/ingredientes", methods=["GET"])
+def buscar_ingredientes() -> tuple[Response, int]:
+    """Buscador de ingredientes: devuelve hasta 10 ingredientes cuyo nombre contiene el texto.
+    El texto llega en la URL, por ejemplo: GET /ingredientes?buscar=pollo"""
+    # 1. Comprueba que hay sesión
+    usuario_id: int | None = session.get("usuario_id")
+    if usuario_id is None:
+        # 401: no ha iniciado sesión
+        return jsonify({"error": "inicia sesion antes"}), 401
+
+    # 2. Lee el texto de la URL (?buscar=...); si no viene, devuelve None
+    buscar: str | None = request.args.get("buscar")
+
+    # Si no hay texto (None) o está vacío (""), no busca nada: aún no se ha escrito en el buscador
+    if not buscar:
+        return jsonify({"ingredientes": []}), 200
+
+    # 3. Busca los ingredientes que contienen ese texto (primero los que empiezan por él)
+    resultados: list[dict] = bd.buscar_ingredientes(buscar)
+
+    # 200: todo bien (si no encuentra nada, devuelve la lista vacía)
+    return jsonify({"ingredientes": resultados}), 200
+
 
 @app.route("/comer_plato", methods=["POST"])
 def comer_plato() -> tuple[Response, int]:
@@ -408,6 +431,8 @@ def ver_comidas_dia() -> tuple[Response, int]:
     return jsonify({"fecha": fecha,
                     "comidas": resultado,
                     "total_dia": total_dia}), 200
+
+
 
 
 
