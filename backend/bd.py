@@ -331,6 +331,30 @@ def borrar_comida(comida_id: int, usuario_id: int) -> bool:
     return True
 
 
+def obtener_platos(usuario_id: int) -> list[dict]:
+    """Devuelve la lista de platos (recetas) de un usuario, ordenados por nombre.
+
+    usuario_id: id del usuario de la sesión.
+
+    Devuelve una lista de diccionarios con el id y el nombre de cada plato, por ejemplo:
+    [{"id": 1, "nombre": "burrito de carne"}, {"id": 2, "nombre": "burrito de pollo"}]
+    Si no tiene platos, devuelve una lista vacía."""
+    conexion: sqlite3.Connection = conectar()
+
+    # Busca los platos del usuario; ORDER BY va siempre después del WHERE
+    filas: list[sqlite3.Row] = conexion.execute(
+        "SELECT id, nombre FROM platos WHERE usuario_id = ? ORDER BY nombre",
+        (usuario_id,)
+    ).fetchall()
+
+    # Ya tenemos los datos, así que cerramos la conexión
+    conexion.close()
+
+    # Convierte cada fila en un diccionario (si no hay platos, queda una lista vacía)
+    return [dict(fila) for fila in filas]
+    
+
+
 def crear_usuario(email: str, usuario: str, contrasena: str) -> bool:
     """Crea un usuario nuevo con la contraseña cifrada.
     Devuelve True si se crea y False si el email o el nombre de usuario ya existen.

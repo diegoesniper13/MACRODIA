@@ -10,3 +10,6 @@ venv/
 
 # Secretos (SECRET_KEY, etc.) para cuando hagas el login
 .env
+
+# Registro de seguridad (lo crea seguridad.py): tiene IPs y nombres de usuario
+*.log
