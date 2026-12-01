@@ -1,0 +1,13 @@
+[Desktop Entry]
+# Lanzador de MacroDía: hace que salga en el menú de aplicaciones de Ubuntu
+Type=Application
+Name=MacroDía
+Comment=Tus comidas, kcal y macros del día
+# Abre la ventana con el Python del venv (el que tiene Flask y pywebview)
+Exec=/home/diego/MACRODIA/venv/bin/python /home/diego/MACRODIA/backend/escritorio.py
+# Carpeta desde la que se arranca
+Path=/home/diego/MACRODIA/backend
+Icon=/home/diego/MACRODIA/frontend/img/logo.svg
+Terminal=false
+Categories=Utility;
+StartupNotify=true
